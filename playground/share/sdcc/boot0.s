@@ -135,20 +135,20 @@
 ; ; ;                 jmp     _main
 ; ; ;
 ; =====================================================================
-                .area   BSS
+              .area BSS
 ; ---------------------------------------------------------------------
 
-                .globl s_XINIT
-                .globl l_XINIT
+              .globl s_XINIT
+              .globl l_XINIT
 
-                .globl s_XISEG
-                .globl s_XSEG
-                .globl l_XSEG
+              .globl s_XISEG
+              .globl s_XSEG
+              .globl l_XSEG
 
-s_XINIT:        .ds   2
-l_XINIT:        .ds   2
+s_XINIT:      .ds   2
+l_XINIT:      .ds   2
 
-s_XISEG:        .ds   2
+s_XISEG:      .ds   2
 
-s_XSEG:         .ds   2
-l_XSEG:         .ds   2
+s_XSEG:       .ds   2
+l_XSEG:       .ds   2

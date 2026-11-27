@@ -14,7 +14,7 @@
    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
    GNU General Public License for more details.
 
-   You should have received a copy of the GNU General Public License 
+   You should have received a copy of the GNU General Public License
    along with this library; see the file COPYING. If not, write to the
    Free Software Foundation, 51 Franklin Street, Fifth Floor, Boston,
    MA 02110-1301, USA.
@@ -50,7 +50,7 @@ static __data char radix ;
 static __bit  long_flag = 0;
 static __bit  string_flag =0;
 static __bit  char_flag = 0;
-static char * __data str ;
+static char* __data str ;
 static __data long val;
 
 /* This great loop fails with the ds390 port (2003-01-13).
@@ -73,127 +73,140 @@ static __bit sign;
 
 static void pval(void)
 {
-        volatile char sp;
-        unsigned long lval;
-        sp = SP;
+  volatile char sp;
+  unsigned long lval;
+  sp = SP;
 
-        if (val < 0 && radix != 16)
-        {
-           lval = -val;
-           sign = 1;
-        }
-        else { sign = 0; lval = val;}
+  if(val < 0 && radix != 16)
+  {
+    lval = -val;
+    sign = 1;
+  }
+  else
+  {
+    sign = 0;
+    lval = val;
+  }
 
-        if (!long_flag) {
-          lval &= 0x0000ffff;
-        }
-        if (char_flag) {
-          lval &= 0x000000ff;
-        }
+  if(!long_flag)
+  {
+    lval &= 0x0000ffff;
+  }
+  if(char_flag)
+  {
+    lval &= 0x000000ff;
+  }
 
-        do
-        {
+  do
+  {
 
 #  if 1
-                if(radix != 16)  ch = (lval % radix) + '0';
-                else ch = "0123456789ABCDEF"[(unsigned char)lval & 0x0f];
-                __asm push _ch __endasm;
-                lval /= radix;
+    if(radix != 16)  ch = (lval % radix) + '0';
+    else ch = "0123456789ABCDEF"[(unsigned char)lval & 0x0f];
+    __asm push _ch __endasm;
+    lval /= radix;
 #  else
-                // This only looks more efficient, but isn't. see the .map
-                ch = (lval % radix) + '0';
-                if (ch>'9') ch+=7;
-                __asm push _ch __endasm;
-                lval /= radix;
+    // This only looks more efficient, but isn't. see the .map
+    ch = (lval % radix) + '0';
+    if(ch>'9') ch+=7;
+    __asm push _ch __endasm;
+    lval /= radix;
 #  endif
-        }
-        while (lval);
+  }
+  while(lval);
 
-        if (sign) {
-                ch = '-';
-                __asm push _ch __endasm;
-        }
+  if(sign)
+  {
+    ch = '-';
+    __asm push _ch __endasm;
+  }
 
-        while (sp != SP) {
-                __asm pop _ch __endasm;
-                putchar(ch);
-        }
+  while(sp != SP)
+  {
+    __asm pop _ch __endasm;
+    putchar(ch);
+  }
 }
 #endif
 
-void printf_small (char * fmt, ... ) __reentrant
+void printf_small(char* fmt, ...) __reentrant
 {
-    va_list ap ;
+  va_list ap ;
 
-    va_start(ap,fmt);
+  va_start(ap,fmt);
 
-    for (; *fmt ; fmt++ ) {
-        if (*fmt == '%') {
-            long_flag = string_flag = char_flag = 0;
-            fmt++ ;
-            switch (*fmt) {
-            case 'l':
-                long_flag = 1;
-                fmt++;
-                break;
-            case 'h':
-                char_flag = 1;
-                fmt++;
-            }
+  for(; *fmt ; fmt++)
+  {
+    if(*fmt == '%')
+    {
+      long_flag = string_flag = char_flag = 0;
+      fmt++ ;
+      switch(*fmt)
+      {
+        case 'l':
+          long_flag = 1;
+          fmt++;
+          break;
+        case 'h':
+          char_flag = 1;
+          fmt++;
+      }
 
-            switch (*fmt) {
-            case 's':
-                string_flag = 1;
-                break;
-            case 'd':
-                radix = 10;
-                break;
-            case 'x':
-                radix = 16;
-                break;
-            case 'c':
-                radix = 0;
-                break;
-            case 'o':
-                radix = 8;
-                break;
-            }
+      switch(*fmt)
+      {
+        case 's':
+          string_flag = 1;
+          break;
+        case 'd':
+          radix = 10;
+          break;
+        case 'x':
+          radix = 16;
+          break;
+        case 'c':
+          radix = 0;
+          break;
+        case 'o':
+          radix = 8;
+          break;
+      }
 
-            if (string_flag) {
-                str = va_arg(ap, char *);
-                while (*str) putchar(*str++);
-                continue ;
-            }
+      if(string_flag)
+      {
+        str = va_arg(ap, char*);
+        while(*str) putchar(*str++);
+        continue ;
+      }
 
-            if (long_flag)
-                val = va_arg(ap,long);
-            else
-                if (char_flag)
-                    val = va_arg(ap,char);
-                else
-                    val = va_arg(ap,int);
+      if(long_flag)
+        val = va_arg(ap,long);
+      else if(char_flag)
+        val = va_arg(ap,char);
+      else
+        val = va_arg(ap,int);
 
 #if NICE_LIFO_IMPLEMENTATION_BUT_NOT_PORTABLE
-            if (radix) pval();
+      if(radix) pval();
 #else
-            if (radix)
-            {
-              static char __idata buffer[12]; /* 37777777777(oct) */
-              char __idata * stri;
+      if(radix)
+      {
+        static char __idata buffer[12]; /* 37777777777(oct) */
+        char __idata * stri;
 
-              _ltoa (val, buffer, radix);
-              stri = buffer;
-              while (*stri)
-                {
-                  putchar (*stri);
-                  stri++;
-                }
-            }
+        _ltoa(val, buffer, radix);
+        stri = buffer;
+        while(*stri)
+        {
+          putchar(*stri);
+          stri++;
+        }
+      }
 #endif
-            else
-              putchar((char)val);
+      else
+        putchar((char)val);
 
-        } else
-            putchar(*fmt);
     }
+    else
+      putchar(*fmt);
+  }
 }

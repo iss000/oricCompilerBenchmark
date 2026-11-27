@@ -1,7 +1,7 @@
 /*-------------------------------------------------------------------------
    errno.h: Error codes used in the math functions
 
-   Copyright (C) 2001, Jesus Calvino-Fraga, jesusc@ieee.org 
+   Copyright (C) 2001, Jesus Calvino-Fraga, jesusc@ieee.org
 
    This library is free software; you can redistribute it and/or modify it
    under the terms of the GNU General Public License as published by the
@@ -13,7 +13,7 @@
    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
    GNU General Public License for more details.
 
-   You should have received a copy of the GNU General Public License 
+   You should have received a copy of the GNU General Public License
    along with this library; see the file COPYING. If not, write to the
    Free Software Foundation, 51 Franklin Street, Fifth Floor, Boston,
    MA 02110-1301, USA.
@@ -37,7 +37,7 @@ extern int errno;
 
 #define EDOM        33  /* Math argument out of domain of functions */
 #define ERANGE      34  /* Math result not representable */
-#define	EILSEQ		84	/* Illegal byte sequence */
+#define EILSEQ    84  /* Illegal byte sequence */
 
 /* Bounds-checking interfaces from annex K of the C11 standard. */
 #if defined (__STDC_WANT_LIB_EXT1__) && __STDC_WANT_LIB_EXT1__

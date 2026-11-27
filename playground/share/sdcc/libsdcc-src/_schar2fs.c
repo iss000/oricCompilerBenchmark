@@ -13,7 +13,7 @@
    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
    GNU General Public License for more details.
 
-   You should have received a copy of the GNU General Public License 
+   You should have received a copy of the GNU General Public License
    along with this library; see the file COPYING. If not, write to the
    Free Software Foundation, 51 Franklin Street, Fifth Floor, Boston,
    MA 02110-1301, USA.
@@ -36,23 +36,24 @@
 // float __schar2fs (char c)
 static void dummy(void) __naked
 {
-	__asm
-	.globl	___schar2fs
-___schar2fs:
-	mov	r4, dpl
-	clr	a
-	mov	r3, a
-	mov	r2, a
-	mov	r1, a
-	mov	a, #134
-	ljmp	slong2fs_doit
-	__endasm;
+  __asm
+  .globl  ___schar2fs
+  ___schar2fs:
+  mov r4, dpl
+  clr a
+  mov r3, a
+  mov r2, a
+  mov r1, a
+  mov a, #134
+  ljmp  slong2fs_doit
+  __endasm;
 }
 
 #else
 
 /* convert signed char to float */
-float __schar2fs (signed char sc) {
+float __schar2fs(signed char sc)
+{
   return __slong2fs(sc);
 }
 

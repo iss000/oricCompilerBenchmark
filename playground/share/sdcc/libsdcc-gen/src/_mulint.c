@@ -61,7 +61,7 @@
 #pragma save
 #pragma less_pedantic
 int
-_mulint (int a, int b)
+_mulint(int a, int b)
 {
   a*b; // hush the compiler
 
@@ -72,43 +72,43 @@ _mulint (int a, int b)
   */
 
   __asm
-    mov r2,dph ; msb_a
-    mov r3,dpl ; lsb_a
+  mov r2,dph ; msb_a
+  mov r3,dpl ; lsb_a
 
-    mov b,r3 ; lsb_a
+  mov b,r3 ; lsb_a
 #if defined(__SDCC_PARMS_IN_BANK1)
-    mov a,b1_0
+  mov a,b1_0
 #else
-    mov dptr,#__mulint_PARM_2
-    movx a,@dptr ; lsb_b
+  mov dptr, #__mulint_PARM_2
+  movx a, @dptr ; lsb_b
 #endif
-    mul ab ; lsb_a*lsb_b
-    mov r0,a
-    mov r1,b
+  mul ab ; lsb_a*lsb_b
+  mov r0,a
+  mov r1,b
 
-    mov b,r2 ; msb_a
+  mov b,r2 ; msb_a
 #if defined(__SDCC_PARMS_IN_BANK1)
-    mov a,b1_0
+  mov a,b1_0
 #else
-    movx a,@dptr ; lsb_b
+  movx a, @dptr ; lsb_b
 #endif
-    mul ab ; msb_a*lsb_b
-    add a,r1
-    mov r1,a
+  mul ab ; msb_a*lsb_b
+  add a,r1
+  mov r1,a
 
-    mov b,r3 ; lsb_a
+  mov b,r3 ; lsb_a
 #if defined(__SDCC_PARMS_IN_BANK1)
-    mov a,b1_1
+  mov a,b1_1
 #else
-    inc dptr
-    movx a,@dptr ; msb_b
+  inc dptr
+  movx a, @dptr ; msb_b
 #endif
-    mul ab ; lsb_a*msb_b
-    add a,r1
+  mul ab ; lsb_a*msb_b
+  add a,r1
 
-    mov dph,a
-    mov dpl,r0
-    ret
+  mov dph,a
+  mov dpl,r0
+  ret
   __endasm;
 }
 #pragma restore
@@ -118,91 +118,127 @@ _mulint (int a, int b)
 #pragma save
 #pragma less_pedantic
 int
-_mulint_dummy (void) __naked
+_mulint_dummy(void) __naked
 {
-	__asm
+  __asm
 
-__mulint:
+  __mulint:
 
-	.globl __mulint
+  .globl __mulint
 
 #if !defined(__SDCC_STACK_AUTO) || defined(__SDCC_PARMS_IN_BANK1)
 
 #if defined(__SDCC_NOOVERLAY)
-	.area DSEG    (DATA)
+  .area DSEG(DATA)
 #else
-	.area OSEG    (OVR,DATA)
+  .area OSEG(OVR,DATA)
 #endif
 #if defined(__SDCC_PARMS_IN_BANK1)
-	#define bl 	(b1_0)
-	#define bh 	(b1_1)
+#define bl  (b1_0)
+#define bh  (b1_1)
 #else
-	#define bl 	(__mulint_PARM_2)
-	#define bh 	(__mulint_PARM_2 + 1)
-__mulint_PARM_2:
+#define bl  (__mulint_PARM_2)
+#define bh  (__mulint_PARM_2 + 1)
+  __mulint_PARM_2:
 
-	.globl __mulint_PARM_2
+  .globl __mulint_PARM_2
 
-	.ds	2
+  .ds 2
 #endif
 
-	.area CSEG    (CODE)
+  .area CSEG(CODE)
 
-	; globbered registers none
+  ;
+  globbered registers none
 
-	mov	a,dpl			;  1  al
-	mov	b,bl			;  2  bl
-	mul	ab			;  4  al * bl
-	xch	a,dpl			;  1  store low-byte of return value, fetch al
-	push	b			;  2
+  mov a,dpl     ;
+  1  al
+  mov b,bl      ;
+  2  bl
+  mul ab      ;
+  4  al * bl
+  xch a,dpl     ;
+  1  store low-byte of return value, fetch al
+  push  b     ;
+  2
 
-	mov	b,bh			;  2  bh
-	mul	ab			;  4  al * bh
-	pop	b			;  2
-	add	a,b			;  1
-	xch	a,dph			;  1  ah -> acc
+  mov b,bh      ;
+  2  bh
+  mul ab      ;
+  4  al * bh
+  pop b     ;
+  2
+  add a,b     ;
+  1
+  xch a,dph     ;
+  1  ah -> acc
 
-	mov	b,bl			;  2  bl
-	mul	ab			;  4  ah * bl
-	add	a,dph			;  1
-	mov	dph,a			;  1
-	ret				;  2
-					; 30
+  mov b,bl      ;
+  2  bl
+  mul ab      ;
+  4  ah * bl
+  add a,dph     ;
+  1
+  mov dph,a     ;
+  1
+  ret       ;
+  2
+  ;
+  30
 
 #else // __SDCC_STACK_AUTO
 
-	; globbered registers r0
+  ;
+  globbered registers r0
 
-	mov	a,#-2			;  1  return address 2 bytes
-	add	a,sp			;  1
-	mov	r0,a			;  1  r0 points to bh
+  mov a, #-2     ;  1  return address 2 bytes
+  add a,sp      ;
+  1
+  mov r0,a      ;
+  1  r0 points to bh
 
-	mov	a,@r0			;  1  bh
-	mov	b,dpl			;  2  al
-	mul	ab			;  4  al * bh
-	push	acc			;  2
+  mov a, @r0     ;
+  1  bh
+  mov b,dpl     ;
+  2  al
+  mul ab      ;
+  4  al * bh
+  push  acc     ;
+  2
 
-	mov	b,dpl			;  2  al
-	dec	r0			;  1
-	mov	a,@r0			;  1  bl
-	mul	ab			;  4  al * bl
+  mov b,dpl     ;
+  2  al
+  dec r0      ;
+  1
+  mov a, @r0     ;
+  1  bl
+  mul ab      ;
+  4  al * bl
 
-	mov	dpl,a			;  1  low-byte of return-value
+  mov dpl,a     ;
+  1  low-byte of return-value
 
-	pop	acc			;  2
-	add	a,b			;  1
-	xch	a,dph			;  1  ah -> acc
+  pop acc     ;
+  2
+  add a,b     ;
+  1
+  xch a,dph     ;
+  1  ah -> acc
 
-	mov	b,@r0			;  2  bl
-	mul	ab			;  4  ah * bl
-	add	a,dph			;  1
-	mov	dph,a			;  1
+  mov b, @r0     ;
+  2  bl
+  mul ab      ;
+  4  ah * bl
+  add a,dph     ;
+  1
+  mov dph,a     ;
+  1
 
-	ret
+  ret
 
 #endif // __SDCC_STACK_AUTO
 
-	__endasm;
+  __endasm;
 }
 #pragma restore
 
@@ -210,33 +246,41 @@ __mulint_PARM_2:
 
 #if defined(__SDCC_hc08) || defined(__SDCC_s08) || defined(__SDCC_stm8)
 // Big-endian
-union uu {
-	struct { unsigned char hi, lo ;} s;
-        unsigned int t;
+union uu
+{
+  struct
+  {
+    unsigned char hi, lo ;
+  } s;
+  unsigned int t;
 };
 #else
 // Little-endian
-union uu {
-	struct { unsigned char lo,hi ;} s;
-        unsigned int t;
+union uu
+{
+  struct
+  {
+    unsigned char lo,hi ;
+  } s;
+  unsigned int t;
 };
 #endif
 
 int
-_mulint (int a, int b)
+_mulint(int a, int b)
 {
-#if !defined(__SDCC_STACK_AUTO) && (defined(__SDCC_MODEL_LARGE) || defined(__SDCC_ds390))	// still needed for large
-	union uu __xdata *x;
-	union uu __xdata *y;
-	union uu t;
-        x = (union uu __xdata *)&a;
-        y = (union uu __xdata *)&b;
+#if !defined(__SDCC_STACK_AUTO) && (defined(__SDCC_MODEL_LARGE) || defined(__SDCC_ds390)) // still needed for large
+  union uu __xdata *x;
+  union uu __xdata *y;
+  union uu t;
+  x = (union uu __xdata *)&a;
+  y = (union uu __xdata *)&b;
 #else
-	register union uu *x;
-	register union uu *y;
-	union uu t;
-        x = (union uu *)&a;
-        y = (union uu *)&b;
+  register union uu *x;
+  register union uu *y;
+  union uu t;
+  x = (union uu *)&a;
+  y = (union uu *)&b;
 #endif
 
   // sdcc is bad at handling union accesses. So we use (unsigned char)a instead of x->s.lo here.

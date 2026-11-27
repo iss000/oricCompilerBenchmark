@@ -30,10 +30,10 @@
 
 #undef memcpy /* Avoid conflict with wrapper macro of the same name */
 
-void * __memcpy (void *dst, const void *src, size_t n);
+void* __memcpy(void* dst, const void* src, size_t n);
 
-void *memcpy (void *dst, const void *src, size_t n)
+void* memcpy(void* dst, const void* src, size_t n)
 {
-	return __memcpy (dst, src, n);
+  return __memcpy(dst, src, n);
 }
 

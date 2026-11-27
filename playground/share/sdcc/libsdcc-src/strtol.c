@@ -13,7 +13,7 @@
    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
    GNU General Public License for more details.
 
-   You should have received a copy of the GNU General Public License 
+   You should have received a copy of the GNU General Public License
    along with this library; see the file COPYING. If not, write to the
    Free Software Foundation, 51 Franklin Street, Fifth Floor, Boston,
    MA 02110-1301, USA.
@@ -35,58 +35,58 @@
 
 #pragma disable_warning 196
 
-long int strtol(const char *nptr, char **endptr, int base)
+long int strtol(const char* nptr, char** endptr, int base)
 {
-  const char *ptr = nptr;
-  const char *rptr;
+  const char* ptr = nptr;
+  const char* rptr;
   unsigned long int u;
   bool neg;
 
-  while (isblank (*ptr))
+  while(isblank(*ptr))
     ptr++;
 
   neg = (*ptr == '-');
 
-  if (*ptr == '-')
-    {
-      neg = true;
-      ptr++;
-    }
+  if(*ptr == '-')
+  {
+    neg = true;
+    ptr++;
+  }
   else
     neg = false;
 
   // strtoul() would accept leading blanks or signs (that might come after '-' handled above)
-  if (neg && (isblank (*ptr) || *ptr == '-' || *ptr == '+'))
-    {
-      if (endptr)
-        *endptr = nptr;
-      return (0);
-    }
+  if(neg && (isblank(*ptr) || *ptr == '-' || *ptr == '+'))
+  {
+    if(endptr)
+      *endptr = nptr;
+    return (0);
+  }
 
   u = strtoul(ptr, &rptr, base);
 
   // Check for conversion error
-  if (rptr == ptr)
-    {
-      if (endptr)
-        *endptr = nptr;
-      return (0);
-    }
+  if(rptr == ptr)
+  {
+    if(endptr)
+      *endptr = nptr;
+    return (0);
+  }
 
-  if (endptr)
+  if(endptr)
     *endptr = rptr;
 
   // Check for range error
-  if (!neg && u > LONG_MAX)
-    {
-      errno = ERANGE;
-      return (LONG_MAX);
-    }
-  else if (neg && u > -LONG_MIN)
-    {
-      errno = ERANGE;
-      return (LONG_MIN);
-    }
+  if(!neg && u > LONG_MAX)
+  {
+    errno = ERANGE;
+    return (LONG_MAX);
+  }
+  else if(neg && u > -LONG_MIN)
+  {
+    errno = ERANGE;
+    return (LONG_MIN);
+  }
 
   return (neg ? -u : u);
 }

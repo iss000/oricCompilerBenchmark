@@ -13,38 +13,38 @@
 ; its' bounds.
 ;
 
-        .export         stkchk, cstkchk
-        .constructor    initstkchk, 25
-        .import         __STACKSIZE__                   ; Linker defined
-        .import         pusha0, _exit
-        .importzp       c_sp
+              .export stkchk, cstkchk
+              .constructor initstkchk, 25
+              .import __STACKSIZE__     ; Linker defined
+              .import pusha0, _exit
+              .importzp c_sp
 
-        ; Use macros for better readability
-        .macpack        generic
+;           @ Use macros for better readability
+              .macpack generic
 
 
 ; ----------------------------------------------------------------------------
 ; Initialization code. This is a constructor, so it is called on startup if
 ; the linker has detected references to this module.
 
-.segment        "ONCE"
+.segment "ONCE"
 
-.proc   initstkchk
+.proc         initstkchk
 
-        lda     c_sp
-        sta     initialsp
-        sub     #<__STACKSIZE__
-        sta     lowwater
-        lda     c_sp+1
-        sta     initialsp+1
-        sbc     #>__STACKSIZE__
-.if .cap(CPU_HAS_INA)
-        ina                     ; Add 256 bytes safety area
+              lda   c_sp
+              sta   initialsp
+              sub   #<__STACKSIZE__
+              sta   lowwater
+              lda   c_sp+1
+              sta   initialsp+1
+              sbc   #>__STACKSIZE__
+.if           .cap(cpu_has_ina)
+              ina                       ; Add 256 bytes safety area
 .else
-        add     #1              ; Add 256 bytes safety area
+              add   #1                  ; Add 256 bytes safety area
 .endif
-        sta     lowwater+1
-        rts
+              sta   lowwater+1
+              rts
 
 .endproc
 
@@ -54,10 +54,10 @@
 
 .code
 
-stkchk: tsx
-        cpx     #12
-        bcc     Fail            ; Jump on stack overflow
-        rts                     ; Return if ok
+stkchk:       tsx
+              cpx   #12
+              bcc   Fail                ; Jump on stack overflow
+              rts                       ; Return if ok
 
 ; ----------------------------------------------------------------------------
 ; C stack checking routine. Does not need to save any registers.
@@ -68,46 +68,46 @@ cstkchk:
 
 ; Check the high byte of the software stack
 
-@L0:    lda     lowwater+1
-        cmp     c_sp+1
-        bcs     @L1
-        rts
+@L0:          lda   lowwater+1
+              cmp   c_sp+1
+              bcs   @L1
+              rts
 
 ; Check low byte
 
-@L1:    bne     CStackOverflow
-        lda     lowwater
-        cmp     c_sp
-        bcs     CStackOverflow
-Done:   rts
+@L1:          bne   CStackOverflow
+              lda   lowwater
+              cmp   c_sp
+              bcs   CStackOverflow
+Done:         rts
 
 ; We have a C stack overflow. Set the stack pointer to the initial value, so
 ; we can continue without worrying about stack issues.
 
 CStackOverflow:
-        lda     initialsp
-        sta     c_sp
-        lda     initialsp+1
-        sta     c_sp+1
+              lda   initialsp
+              sta   c_sp
+              lda   initialsp+1
+              sta   c_sp+1
 
 ; Generic abort entry. We should output a diagnostic here, but this is
 ; difficult, since we're operating at a lower level here.
 
-Fail:   lda     #4
-        ldx     #0
-        jmp     _exit
+Fail:         lda   #4
+              ldx   #0
+              jmp   _exit
 
 ; ----------------------------------------------------------------------------
 ; Data
 
-.segment        "INIT"
+.segment "INIT"
 
 ; Initial stack pointer value. Stack is reset to this in case of overflows to
 ; allow program exit processing.
-initialsp:      .res    2
+initialsp:    .res  2
 
 ; Stack low water mark.
-lowwater:       .res    2
+lowwater:     .res  2
 
 
 

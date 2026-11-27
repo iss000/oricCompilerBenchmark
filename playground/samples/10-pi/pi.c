@@ -49,6 +49,8 @@ void pi_digits(int digits)
 
 int main(void)
 {
-  _puts("pi="); pi_digits(NUM_DIG); _putc('\n');
+  _puts("pi=");
+  pi_digits(NUM_DIG);
+  _putc('\n');
   return 0;
 }

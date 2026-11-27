@@ -13,7 +13,7 @@
    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
    GNU General Public License for more details.
 
-   You should have received a copy of the GNU General Public License 
+   You should have received a copy of the GNU General Public License
    along with this library; see the file COPYING. If not, write to the
    Free Software Foundation, 51 Franklin Street, Fifth Floor, Boston,
    MA 02110-1301, USA.
@@ -28,40 +28,40 @@
 
 #include <stdlib.h>
 
-int wctomb(char *s, wchar_t wc)
+int wctomb(char* s, wchar_t wc)
 {
-	if(!s)
-		return(0);
+  if(!s)
+    return(0);
 
-	if(wc < 0x80)
-	{
-		s[0] = wc;
-		return(1);
-	}
-	else if(wc < 0x800)
-	{
-		s[0] = (wc >> 6) & 0x1f | 0xc0;
-		s[1] = (wc >> 0) & 0x3f | 0x80;
-		return(2);
-	}
-	else if(wc >= 0xd800 && wc < 0xe000) // Unpaired surrogate
-		return(-1);
-	else if(wc < 0x10000)
-	{
-		s[0] = (wc >> 12) & 0x0f | 0xe0;
-		s[1] = (wc >> 6) & 0x3f  | 0x80;
-		s[2] = (wc >> 0) & 0x3f  | 0x80;
-		return(3);
-	}
-	else if(wc < 0x110000)
-	{
-		s[0] = (wc >> 18) & 0x07 | 0xf0;
-		s[1] = (wc >> 12) & 0x3f | 0x80;
-		s[2] = (wc >> 6) & 0x3f  | 0x80;
-		s[3] = (wc >> 0) & 0x3f  | 0x80;
-		return(4);
-	}
-	else
-		return(-1);
+  if(wc < 0x80)
+  {
+    s[0] = wc;
+    return(1);
+  }
+  else if(wc < 0x800)
+  {
+    s[0] = (wc >> 6) & 0x1f | 0xc0;
+    s[1] = (wc >> 0) & 0x3f | 0x80;
+    return(2);
+  }
+  else if(wc >= 0xd800 && wc < 0xe000) // Unpaired surrogate
+    return(-1);
+  else if(wc < 0x10000)
+  {
+    s[0] = (wc >> 12) & 0x0f | 0xe0;
+    s[1] = (wc >> 6) & 0x3f  | 0x80;
+    s[2] = (wc >> 0) & 0x3f  | 0x80;
+    return(3);
+  }
+  else if(wc < 0x110000)
+  {
+    s[0] = (wc >> 18) & 0x07 | 0xf0;
+    s[1] = (wc >> 12) & 0x3f | 0x80;
+    s[2] = (wc >> 6) & 0x3f  | 0x80;
+    s[3] = (wc >> 0) & 0x3f  | 0x80;
+    return(4);
+  }
+  else
+    return(-1);
 }
 

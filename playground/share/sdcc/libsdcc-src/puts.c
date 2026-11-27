@@ -13,7 +13,7 @@
    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
    GNU General Public License for more details.
 
-   You should have received a copy of the GNU General Public License 
+   You should have received a copy of the GNU General Public License
    along with this library; see the file COPYING. If not, write to the
    Free Software Foundation, 51 Franklin Street, Fifth Floor, Boston,
    MA 02110-1301, USA.
@@ -28,11 +28,11 @@
 
 #include <stdio.h>
 
-int puts (const char *s)
+int puts(const char* s)
 {
-    while (*s)
-        if (putchar(*s++) == EOF)
-            return EOF;
-    return putchar('\n');
+  while(*s)
+    if(putchar(*s++) == EOF)
+      return EOF;
+  return putchar('\n');
 }
 

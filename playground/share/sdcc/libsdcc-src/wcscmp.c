@@ -13,7 +13,7 @@
    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
    GNU General Public License for more details.
 
-   You should have received a copy of the GNU General Public License 
+   You should have received a copy of the GNU General Public License
    along with this library; see the file COPYING. If not, write to the
    Free Software Foundation, 51 Franklin Street, Fifth Floor, Boston,
    MA 02110-1301, USA.
@@ -28,15 +28,15 @@
 
 #include <wchar.h>
 
-int wcscmp(const wchar_t *s1, const wchar_t *s2)
+int wcscmp(const wchar_t* s1, const wchar_t* s2)
 {
-	while(*s1 == *s2 && *s1)
-		s1++, s2++;
+  while(*s1 == *s2 && *s1)
+    s1++, s2++;
 
-	if(*s1 < *s2)
-		return(-1);
-	if(*s1 > *s2)
-		return(1);
-	return(0);
+  if(*s1 < *s2)
+    return(-1);
+  if(*s1 > *s2)
+    return(1);
+  return(0);
 }
 

@@ -38,16 +38,16 @@
 #include <sdcc-lib.h>
 
 #ifndef EOF
-  #define EOF (-1)
+#define EOF (-1)
 #endif
 
 #ifndef NULL
-  #define NULL (void *)0
+#define NULL (void *)0
 #endif
 
 #ifndef __SIZE_T_DEFINED
 #define __SIZE_T_DEFINED
-  typedef unsigned int size_t;
+typedef unsigned int size_t;
 #endif
 
 /* Bounds-checking interfaces from annex K of the C11 standard. */
@@ -67,28 +67,28 @@ typedef int errno_t;
 
 typedef void (*pfn_outputchar)(char c, void* p) _REENTRANT;
 
-extern int _print_format (pfn_outputchar pfn, void* pvoid, const char *format, va_list ap);
+extern int _print_format(pfn_outputchar pfn, void* pvoid, const char* format, va_list ap);
 
 /*-----------------------------------------------------------------------*/
 
-extern void printf_small (char *,...) _REENTRANT;
-extern int printf (const char *,...);
-extern int vprintf (const char *, va_list);
-extern int sprintf (char *, const char *, ...);
-extern int vsprintf (char *, const char *, va_list);
-extern int puts(const char *);
+extern void printf_small(char*,...) _REENTRANT;
+extern int printf(const char*,...);
+extern int vprintf(const char*, va_list);
+extern int sprintf(char*, const char*, ...);
+extern int vsprintf(char*, const char*, va_list);
+extern int puts(const char*);
 
 #if __STDC_VERSION__ < 201112L
-extern char *gets(char *);
+extern char* gets(char*);
 #endif
 
 extern int getchar(void);
 extern int putchar(int);
 
 #if defined(__SDCC_mcs51) && !defined(__SDCC_USE_XSTACK)
-extern void printf_fast(__code const char *fmt, ...) _REENTRANT;
-extern void printf_fast_f(__code const char *fmt, ...) _REENTRANT;
-extern void printf_tiny(__code const char *fmt, ...) _REENTRANT;
+extern void printf_fast(__code const char* fmt, ...) _REENTRANT;
+extern void printf_fast_f(__code const char* fmt, ...) _REENTRANT;
+extern void printf_tiny(__code const char* fmt, ...) _REENTRANT;
 #endif
 
 #endif /* __SDC51_STDIO_H */

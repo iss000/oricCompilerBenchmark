@@ -13,7 +13,7 @@
    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
    GNU General Public License for more details.
 
-   You should have received a copy of the GNU General Public License 
+   You should have received a copy of the GNU General Public License
    along with this library; see the file COPYING. If not, write to the
    Free Software Foundation, 51 Franklin Street, Fifth Floor, Boston,
    MA 02110-1301, USA.
@@ -28,46 +28,46 @@
 
 #include <stdlib.h>
 
-int mbtowc(wchar_t *pwc, const char *restrict s, size_t n)
+int mbtowc(wchar_t* pwc, const char* restrict s, size_t n)
 {
-	wchar_t codepoint;
-	unsigned char seqlen, i;
-	unsigned char first_byte;
+  wchar_t codepoint;
+  unsigned char seqlen, i;
+  unsigned char first_byte;
 
-	if(!s)
-		return(0);
+  if(!s)
+    return(0);
 
-	seqlen = 1;
-	first_byte = *s;
+  seqlen = 1;
+  first_byte = *s;
 
-	if(first_byte & 0x80)
-	{
-		while (first_byte & (0x80 >> seqlen))
-			seqlen++;
-		first_byte &= (0xff >> (seqlen + 1));
-	}
+  if(first_byte & 0x80)
+  {
+    while(first_byte & (0x80 >> seqlen))
+      seqlen++;
+    first_byte &= (0xff >> (seqlen + 1));
+  }
 
-	if(seqlen > 4 || n < seqlen)
-		return(-1);
+  if(seqlen > 4 || n < seqlen)
+    return(-1);
 
-	for(i = 1; i < seqlen; i++)
-		if((s[i] & 0xc0) != 0x80)
-			return(-1);
+  for(i = 1; i < seqlen; i++)
+    if((s[i] & 0xc0) != 0x80)
+      return(-1);
 
-	codepoint = first_byte;
+  codepoint = first_byte;
 
-	for(s++, i = seqlen - 1; i; i--)
-	{
-		codepoint <<= 6;
-		codepoint |= (*s & 0x3f);
-		s++;
-	}
+  for(s++, i = seqlen - 1; i; i--)
+  {
+    codepoint <<= 6;
+    codepoint |= (*s & 0x3f);
+    s++;
+  }
 
-	if(codepoint >= 0xd800 && codepoint <= 0xdfff) // UTF-16 surrogate.
-		return(-1);
+  if(codepoint >= 0xd800 && codepoint <= 0xdfff) // UTF-16 surrogate.
+    return(-1);
 
-	if(pwc)
-		*pwc = codepoint;
-	return(codepoint ? seqlen : 0);
+  if(pwc)
+    *pwc = codepoint;
+  return(codepoint ? seqlen : 0);
 }
 

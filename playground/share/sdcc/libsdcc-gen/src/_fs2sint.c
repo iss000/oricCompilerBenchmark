@@ -13,7 +13,7 @@
    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
    GNU General Public License for more details.
 
-   You should have received a copy of the GNU General Public License 
+   You should have received a copy of the GNU General Public License
    along with this library; see the file COPYING. If not, write to the
    Free Software Foundation, 51 Franklin Street, Fifth Floor, Boston,
    MA 02110-1301, USA.
@@ -36,54 +36,54 @@
 // int __fs2sint (float x)
 static void dummy(void) __naked
 {
-	__asm
-	.globl	___fs2sint
-___fs2sint:
-	lcall	___fs2slong
-	jnz fs2sint_not_zero
-	mov a, dpl
-	orl a, dph
-	orl a, b
-	jnz fs2sint_clr_a
-	ret
-fs2sint_clr_a:
-	clr a
-fs2sint_not_zero:
-	jnb	sign_a, fs2sint_pos
-fs2sint_neg:
-	cpl	a
-	jnz	fs2sint_maxval_neg
-	mov	a, b
-	cpl	a
-	jnz	fs2sint_maxval_neg
-	mov	a, dph
-	jnb	acc.7, fs2sint_maxval_neg
-	ret
-fs2sint_maxval_neg:
-	mov	dptr, #0x8000
-	ret
-fs2sint_pos:
-	jnz	fs2sint_maxval_pos
-	mov	a, b
-	jnz	fs2sint_maxval_pos
-	mov	a, dph
-	jb	acc.7, fs2sint_maxval_pos
-	ret
-fs2sint_maxval_pos:
-	mov	dptr, #0x7FFF
-	ret
-	__endasm;
+  __asm
+  .globl  ___fs2sint
+  ___fs2sint:
+  lcall ___fs2slong
+  jnz fs2sint_not_zero
+  mov a, dpl
+  orl a, dph
+  orl a, b
+  jnz fs2sint_clr_a
+  ret
+  fs2sint_clr_a:
+  clr a
+  fs2sint_not_zero:
+  jnb sign_a, fs2sint_pos
+  fs2sint_neg:
+  cpl a
+  jnz fs2sint_maxval_neg
+  mov a, b
+  cpl a
+  jnz fs2sint_maxval_neg
+  mov a, dph
+  jnb acc.7, fs2sint_maxval_neg
+  ret
+  fs2sint_maxval_neg:
+  mov dptr, #0x8000
+  ret
+  fs2sint_pos:
+  jnz fs2sint_maxval_pos
+  mov a, b
+  jnz fs2sint_maxval_pos
+  mov a, dph
+  jb  acc.7, fs2sint_maxval_pos
+  ret
+  fs2sint_maxval_pos:
+  mov dptr, #0x7FFF
+  ret
+  __endasm;
 }
 
 #else
 
 /* convert float to signed int */
-signed int __fs2sint (float f)
+signed int __fs2sint(float f)
 {
   signed long sl=__fs2slong(f);
-  if (sl>=INT_MAX)
+  if(sl>=INT_MAX)
     return INT_MAX;
-  if (sl<=INT_MIN)
+  if(sl<=INT_MIN)
     return -INT_MIN;
   return sl;
 }

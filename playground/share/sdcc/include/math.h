@@ -49,8 +49,8 @@
 
 union float_long
 {
-    float f;
-    long l;
+  float f;
+  long l;
 };
 
 #if defined(__SDCC_MATH_LIB) && defined(__SDCC_mcs51) && !defined(__SDCC_USE_XSTACK) && !defined(__SDCC_STACK_AUTO) && !defined(_SDCC_NO_ASM_LIB_FUNCS)
@@ -97,11 +97,11 @@ float sqrtf(float a) _FLOAT_FUNC_REENTRANT;
 
 /* Nearest integer, absolute value, and remainder functions */
 float fabsf(float x) _FLOAT_FUNC_REENTRANT;
-float frexpf(float x, int *pw2);
+float frexpf(float x, int* pw2);
 float ldexpf(float x, int pw2);
 float ceilf(float x) _FLOAT_FUNC_REENTRANT;
 float floorf(float x) _FLOAT_FUNC_REENTRANT;
-float modff(float x, float * y);
+float modff(float x, float* y);
 
 int isnan(float f);
 int isinf(float f);

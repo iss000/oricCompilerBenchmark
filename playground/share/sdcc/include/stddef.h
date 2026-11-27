@@ -14,7 +14,7 @@
    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
    GNU General Public License for more details.
 
-   You should have received a copy of the GNU General Public License 
+   You should have received a copy of the GNU General Public License
    along with this library; see the file COPYING. If not, write to the
    Free Software Foundation, 51 Franklin Street, Fifth Floor, Boston,
    MA 02110-1301, USA.
@@ -31,30 +31,30 @@
 #define __SDCC_STDDEF_H 1
 
 #ifndef NULL
-  #define NULL (void *)0
+#define NULL (void *)0
 #endif
 
 #ifndef __PTRDIFF_T_DEFINED
 #define __PTRDIFF_T_DEFINED
 #if defined (__SDCC_mcs51) || defined (__SDCC_ds390)
-  typedef long int ptrdiff_t;
+typedef long int ptrdiff_t;
 #else
-  typedef int ptrdiff_t;
+typedef int ptrdiff_t;
 #endif
 #endif
 
 #ifndef __SIZE_T_DEFINED
 #define __SIZE_T_DEFINED
-  typedef unsigned int size_t;
+typedef unsigned int size_t;
 #endif
 
 #if __STDC_VERSION__ >= 201112L
-  typedef unsigned char max_align_t;
+typedef unsigned char max_align_t;
 #endif
 
 #ifndef __WCHAR_T_DEFINED
 #define __WCHAR_T_DEFINED
-  typedef unsigned long int wchar_t;
+typedef unsigned long int wchar_t;
 #endif
 
 /* Bounds-checking interfaces from annex K of the C11 standard. */

@@ -13,7 +13,7 @@
    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
    GNU General Public License for more details.
 
-   You should have received a copy of the GNU General Public License 
+   You should have received a copy of the GNU General Public License
    along with this library; see the file COPYING. If not, write to the
    Free Software Foundation, 51 Franklin Street, Fifth Floor, Boston,
    MA 02110-1301, USA.
@@ -37,15 +37,15 @@ long long _mullonglong(long long ll, long long lr)
   unsigned long long ret = 0ull;
   unsigned char i, j;
 
-  for (i = 0; i < sizeof (long long); i++)
+  for(i = 0; i < sizeof(long long); i++)
+  {
+    unsigned char l = ll >> (i * 8);
+    for(j = 0; (i + j) < sizeof(long long); j++)
     {
-      unsigned char l = ll >> (i * 8);
-      for(j = 0; (i + j) < sizeof (long long); j++)
-        {
-          unsigned char r = lr >> (j * 8);
-          ret += (unsigned long long)((unsigned short)(l * r)) << ((i + j) * 8);
-        }
+      unsigned char r = lr >> (j * 8);
+      ret += (unsigned long long)((unsigned short)(l * r)) << ((i + j) * 8);
     }
+  }
 
   return(ret);
 }

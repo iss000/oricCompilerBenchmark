@@ -16,7 +16,7 @@ void free(void* ptr);
 /// Allocates memory and returns a pointer to it. Sets allocated memory to zero.
 /// @param nitems This is the number of elements to be allocated.
 /// @param size This is the size of elements.
-void *calloc(size_t nitems, size_t size);
+void* calloc(size_t nitems, size_t size);
 
 /// Searches an array of nitems unsigned ints, the initial member of which is pointed to by base, for a member that matches the value key.
 /// @param key The value to look for
@@ -43,7 +43,7 @@ void utoa(unsigned int value, char* buffer, enum RADIX radix);
 void ultoa(unsigned long value, char* buffer, enum RADIX radix);
 
 /// Converts the string argument str to an integer.
-int atoi(const char *str);
+int atoi(const char* str);
 
 /// Returns the absolute value of int x.
 int abs(int x);

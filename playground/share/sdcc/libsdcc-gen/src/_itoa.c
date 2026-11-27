@@ -13,7 +13,7 @@
    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
    GNU General Public License for more details.
 
-   You should have received a copy of the GNU General Public License 
+   You should have received a copy of the GNU General Public License
    along with this library; see the file COPYING. If not, write to the
    Free Software Foundation, 51 Franklin Street, Fifth Floor, Boston,
    MA 02110-1301, USA.
@@ -42,19 +42,22 @@ void _uitoa(unsigned int value, char* string, unsigned char radix)
   signed char index = 0, i = 0;
 
   /* generate the number in reverse order */
-  do {
+  do
+  {
     string[index] = '0' + (value % radix);
-    if (string[index] > '9')
-        string[index] += 'A' - '9' - 1;
+    if(string[index] > '9')
+      string[index] += 'A' - '9' - 1;
     value /= radix;
     ++index;
-  } while (value != 0);
+  }
+  while(value != 0);
 
   /* null terminate the string */
   string[index--] = '\0';
 
   /* reverse the order of digits */
-  while (index > i) {
+  while(index > i)
+  {
     char tmp = string[i];
     string[i] = string[index];
     string[index] = tmp;
@@ -65,7 +68,8 @@ void _uitoa(unsigned int value, char* string, unsigned char radix)
 
 void _itoa(int value, char* string, unsigned char radix)
 {
-  if (value < 0 && radix == 10) {
+  if(value < 0 && radix == 10)
+  {
     *string++ = '-';
     value = -value;
   }

@@ -28,15 +28,15 @@
 
 #include <string.h>
 
-void *memccpy (void *restrict dst, const void *restrict src, int c, size_t n)
+void* memccpy(void* restrict dst, const void* restrict src, int c, size_t n)
 {
-	char *d = dst;
-	const char *s = src;
+  char* d = dst;
+  const char* s = src;
 
-	while (n--)
-		if ((*d++ = *s++) == (unsigned char)c)
-			return (d);
+  while(n--)
+    if((*d++ = *s++) == (unsigned char)c)
+      return (d);
 
-	return (0);
+  return (0);
 }
 

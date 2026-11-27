@@ -13,7 +13,7 @@
    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
    GNU General Public License for more details.
 
-   You should have received a copy of the GNU General Public License 
+   You should have received a copy of the GNU General Public License
    along with this library; see the file COPYING. If not, write to the
    Free Software Foundation, 51 Franklin Street, Fifth Floor, Boston,
    MA 02110-1301, USA.
@@ -36,7 +36,7 @@
 #else
 
 /* Debugging enabled -- verify assertions at run time. */
-void __assert(const char *expression, const char *functionname, const char *filename, unsigned int linenumber);
+void __assert(const char* expression, const char* functionname, const char* filename, unsigned int linenumber);
 #define assert(x) ((x) ? (void)0 : __assert(#x, __func__, __FILE__, __LINE__))
 
 #if __STDC_VERSION__ >= 201112L

@@ -11,25 +11,28 @@ unsigned char* heap_head = HEAP_TOP;
 
 // Allocates a block of size chars of memory, returning a pointer to the beginning of the block.
 // The content of the newly allocated block of memory is not initialized, remaining with indeterminate values.
-void* malloc(unsigned int size) {
-    unsigned char* mem = heap_head-size;
-    heap_head = mem;
-    return mem;
+void* malloc(unsigned int size)
+{
+  unsigned char* mem = heap_head-size;
+  heap_head = mem;
+  return mem;
 }
 
 // A block of memory previously allocated by a call to malloc is deallocated, making it available again for further allocations.
 // If ptr is a null pointer, the function does nothing.
-void free(void* ptr) {
-    // TODO: So far no support for freeing stuff
+void free(void* ptr)
+{
+  // TODO: So far no support for freeing stuff
 }
 
 // Allocates memory and returns a pointer to it. Sets allocated memory to zero.
 // - nitems − This is the number of elements to be allocated.
 // - size − This is the size of elements.
-void *calloc(size_t nitems, size_t size) {
-    void* mem = malloc(nitems*size);
-    memset(mem, 0, nitems*size);
-    return mem;
+void* calloc(size_t nitems, size_t size)
+{
+  void* mem = malloc(nitems*size);
+  memset(mem, 0, nitems*size);
+  return mem;
 }
 
 // Searches an array of nitems unsigned ints, the initial member of which is pointed to by base, for a member that matches the value key.
@@ -37,20 +40,23 @@ void *calloc(size_t nitems, size_t size) {
 // - items - Pointer to the start of the array to search in
 // - num - The number of items in the array
 // Returns pointer to an entry in the array that matches the search key
-unsigned int* bsearch16u(unsigned int key, unsigned int* items, char num) {
-	while (num > 0) {
-		unsigned int* pivot = items + (num >> 1);
-		signed int result = (signed int)key-(signed int)*pivot;
-		if (result == 0)
-			return pivot;
-		if (result > 0) {
-			items = pivot+1;
-			num--;
-		}
-		num >>= 1;
-	}
-	// not found - return closest lower value
-    return *items<=key?items:items-1;
+unsigned int* bsearch16u(unsigned int key, unsigned int* items, char num)
+{
+  while(num > 0)
+  {
+    unsigned int* pivot = items + (num >> 1);
+    signed int result = (signed int)key-(signed int)*pivot;
+    if(result == 0)
+      return pivot;
+    if(result > 0)
+    {
+      items = pivot+1;
+      num--;
+    }
+    num >>= 1;
+  }
+  // not found - return closest lower value
+  return *items<=key?items:items-1;
 }
 
 // The digits used for numbers
@@ -70,39 +76,51 @@ unsigned char RADIX_HEXADECIMAL_VALUES_CHAR[] = { 0x10 };
 // - value : The number to be converted to RADIX
 // - buffer : receives the string representing the number and zero-termination.
 // - radix : The radix to convert the number to (from the enum RADIX)
-void uctoa(unsigned char value, char* buffer, enum RADIX radix) {
-    char max_digits;
-    unsigned char* digit_values;
-    if(radix==DECIMAL) {
-        max_digits = 3;
-        digit_values = RADIX_DECIMAL_VALUES_CHAR;
-    } else if(radix==HEXADECIMAL) {
-        max_digits = 2;
-        digit_values = RADIX_HEXADECIMAL_VALUES_CHAR;
-    } else if(radix==OCTAL) {
-        max_digits = 3;
-        digit_values = RADIX_OCTAL_VALUES_CHAR;
-    } else if(radix==BINARY) {
-        max_digits = 8;
-        digit_values = RADIX_BINARY_VALUES_CHAR;
-    } else {
-        // Unknown radix
-        *buffer++ = 'e';
-        *buffer++ = 'r';
-        *buffer++ = 'r';
-        *buffer = 0;
-        return;
-    }
-    char started = 0;
-    for( char digit=0; digit<max_digits-1; digit++ ) {
-        unsigned char digit_value = digit_values[digit];
-        if (started || value >= digit_value){
-            value = uctoa_append(buffer++, value, digit_value);
-            started = 1;
-        }
-    }
-    *buffer++ = DIGITS[(char)value];
+void uctoa(unsigned char value, char* buffer, enum RADIX radix)
+{
+  char max_digits;
+  unsigned char* digit_values;
+  if(radix==DECIMAL)
+  {
+    max_digits = 3;
+    digit_values = RADIX_DECIMAL_VALUES_CHAR;
+  }
+  else if(radix==HEXADECIMAL)
+  {
+    max_digits = 2;
+    digit_values = RADIX_HEXADECIMAL_VALUES_CHAR;
+  }
+  else if(radix==OCTAL)
+  {
+    max_digits = 3;
+    digit_values = RADIX_OCTAL_VALUES_CHAR;
+  }
+  else if(radix==BINARY)
+  {
+    max_digits = 8;
+    digit_values = RADIX_BINARY_VALUES_CHAR;
+  }
+  else
+  {
+    // Unknown radix
+    *buffer++ = 'e';
+    *buffer++ = 'r';
+    *buffer++ = 'r';
     *buffer = 0;
+    return;
+  }
+  char started = 0;
+  for(char digit=0; digit<max_digits-1; digit++)
+  {
+    unsigned char digit_value = digit_values[digit];
+    if(started || value >= digit_value)
+    {
+      value = uctoa_append(buffer++, value, digit_value);
+      started = 1;
+    }
+  }
+  *buffer++ = DIGITS[(char)value];
+  *buffer = 0;
 }
 
 // Used to convert a single digit of an unsigned number value to a string representation
@@ -113,11 +131,16 @@ void uctoa(unsigned char value, char* buffer, enum RADIX radix) {
 // - sub : the value of a '1' in the digit. Subtracted continually while the digit is increased.
 //        (For decimal the subs used are 10000, 1000, 100, 10, 1)
 // returns : the value reduced by sub * digit so that it is less than sub.
-unsigned char uctoa_append(char *buffer, unsigned char value, unsigned char sub){
-    char digit = 0;
-    while (value >= sub){ digit++; value -= sub; }
-    *buffer = DIGITS[digit];
-    return value;
+unsigned char uctoa_append(char* buffer, unsigned char value, unsigned char sub)
+{
+  char digit = 0;
+  while(value >= sub)
+  {
+    digit++;
+    value -= sub;
+  }
+  *buffer = DIGITS[digit];
+  return value;
 }
 
 
@@ -135,39 +158,51 @@ unsigned int RADIX_HEXADECIMAL_VALUES[] = { 0x1000, 0x100, 0x10 };
 // - value : The number to be converted to RADIX
 // - buffer : receives the string representing the number and zero-termination.
 // - radix : The radix to convert the number to (from the enum RADIX)
-void utoa(unsigned int value, char* buffer, enum RADIX radix) {
-    char max_digits;
-    unsigned int* digit_values;
-    if(radix==DECIMAL) {
-        max_digits = 5;
-        digit_values = RADIX_DECIMAL_VALUES;
-    } else if(radix==HEXADECIMAL) {
-        max_digits = 4;
-        digit_values = RADIX_HEXADECIMAL_VALUES;
-    } else if(radix==OCTAL) {
-        max_digits = 6;
-        digit_values = RADIX_OCTAL_VALUES;
-    } else if(radix==BINARY) {
-        max_digits = 16;
-        digit_values = RADIX_BINARY_VALUES;
-    } else {
-        // Unknown radix
-        *buffer++ = 'e';
-        *buffer++ = 'r';
-        *buffer++ = 'r';
-        *buffer = 0;
-        return;
-    }
-    char started = 0;
-    for( char digit=0; digit<max_digits-1; digit++ ) {
-        unsigned int digit_value = digit_values[digit];
-        if (started || value >= digit_value){
-            value = utoa_append(buffer++, value, digit_value);
-            started = 1;
-        }
-    }
-    *buffer++ = DIGITS[(char)value];
+void utoa(unsigned int value, char* buffer, enum RADIX radix)
+{
+  char max_digits;
+  unsigned int* digit_values;
+  if(radix==DECIMAL)
+  {
+    max_digits = 5;
+    digit_values = RADIX_DECIMAL_VALUES;
+  }
+  else if(radix==HEXADECIMAL)
+  {
+    max_digits = 4;
+    digit_values = RADIX_HEXADECIMAL_VALUES;
+  }
+  else if(radix==OCTAL)
+  {
+    max_digits = 6;
+    digit_values = RADIX_OCTAL_VALUES;
+  }
+  else if(radix==BINARY)
+  {
+    max_digits = 16;
+    digit_values = RADIX_BINARY_VALUES;
+  }
+  else
+  {
+    // Unknown radix
+    *buffer++ = 'e';
+    *buffer++ = 'r';
+    *buffer++ = 'r';
     *buffer = 0;
+    return;
+  }
+  char started = 0;
+  for(char digit=0; digit<max_digits-1; digit++)
+  {
+    unsigned int digit_value = digit_values[digit];
+    if(started || value >= digit_value)
+    {
+      value = utoa_append(buffer++, value, digit_value);
+      started = 1;
+    }
+  }
+  *buffer++ = DIGITS[(char)value];
+  *buffer = 0;
 }
 
 // Used to convert a single digit of an unsigned number value to a string representation
@@ -178,11 +213,16 @@ void utoa(unsigned int value, char* buffer, enum RADIX radix) {
 // - sub : the value of a '1' in the digit. Subtracted continually while the digit is increased.
 //        (For decimal the subs used are 10000, 1000, 100, 10, 1)
 // returns : the value reduced by sub * digit so that it is less than sub.
-unsigned int utoa_append(char *buffer, unsigned int value, unsigned int sub){
-    char digit = 0;
-    while (value >= sub){ digit++; value -= sub; }
-    *buffer = DIGITS[digit];
-    return value;
+unsigned int utoa_append(char* buffer, unsigned int value, unsigned int sub)
+{
+  char digit = 0;
+  while(value >= sub)
+  {
+    digit++;
+    value -= sub;
+  }
+  *buffer = DIGITS[digit];
+  return value;
 }
 
 // Values of binary digits
@@ -199,39 +239,51 @@ unsigned long RADIX_HEXADECIMAL_VALUES_LONG[] = { 0x10000000, 0x1000000, 0x10000
 // - value : The number to be converted to RADIX
 // - buffer : receives the string representing the number and zero-termination.
 // - radix : The radix to convert the number to (from the enum RADIX)
-void ultoa(unsigned long value, char* buffer, enum RADIX radix){
-    char max_digits;
-    unsigned long* digit_values;
-    if(radix==DECIMAL) {
-        max_digits = 10;
-        digit_values = RADIX_DECIMAL_VALUES_LONG;
-    } else if(radix==HEXADECIMAL) {
-        max_digits = 8;
-        digit_values = RADIX_HEXADECIMAL_VALUES_LONG;
-    } else if(radix==OCTAL) {
-        max_digits = 11;
-        digit_values = RADIX_OCTAL_VALUES_LONG;
-    } else if(radix==BINARY) {
-        max_digits = 32;
-        digit_values = RADIX_BINARY_VALUES_LONG;
-    } else {
-        // Unknown radix
-        *buffer++ = 'e';
-        *buffer++ = 'r';
-        *buffer++ = 'r';
-        *buffer = 0;
-        return;
-    }
-    char started = 0;
-    for( char digit=0; digit<max_digits-1; digit++ ) {
-        unsigned long digit_value = digit_values[digit];
-        if (started || value >= digit_value){
-            value = ultoa_append(buffer++, value, digit_value);
-            started = 1;
-        }
-    }
-    *buffer++ = DIGITS[(char)value];
+void ultoa(unsigned long value, char* buffer, enum RADIX radix)
+{
+  char max_digits;
+  unsigned long* digit_values;
+  if(radix==DECIMAL)
+  {
+    max_digits = 10;
+    digit_values = RADIX_DECIMAL_VALUES_LONG;
+  }
+  else if(radix==HEXADECIMAL)
+  {
+    max_digits = 8;
+    digit_values = RADIX_HEXADECIMAL_VALUES_LONG;
+  }
+  else if(radix==OCTAL)
+  {
+    max_digits = 11;
+    digit_values = RADIX_OCTAL_VALUES_LONG;
+  }
+  else if(radix==BINARY)
+  {
+    max_digits = 32;
+    digit_values = RADIX_BINARY_VALUES_LONG;
+  }
+  else
+  {
+    // Unknown radix
+    *buffer++ = 'e';
+    *buffer++ = 'r';
+    *buffer++ = 'r';
     *buffer = 0;
+    return;
+  }
+  char started = 0;
+  for(char digit=0; digit<max_digits-1; digit++)
+  {
+    unsigned long digit_value = digit_values[digit];
+    if(started || value >= digit_value)
+    {
+      value = ultoa_append(buffer++, value, digit_value);
+      started = 1;
+    }
+  }
+  *buffer++ = DIGITS[(char)value];
+  *buffer = 0;
 }
 
 // Used to convert a single digit of an unsigned number value to a string representation
@@ -242,47 +294,56 @@ void ultoa(unsigned long value, char* buffer, enum RADIX radix){
 // - sub : the value of a '1' in the digit. Subtracted continually while the digit is increased.
 //        (For decimal the subs used are 10000, 1000, 100, 10, 1)
 // returns : the value reduced by sub * digit so that it is less than sub.
-unsigned long ultoa_append(char *buffer, unsigned long value, unsigned long sub){
-    char digit = 0;
-    while (value >= sub){ digit++; value -= sub; }
-    *buffer = DIGITS[digit];
-    return value;
+unsigned long ultoa_append(char* buffer, unsigned long value, unsigned long sub)
+{
+  char digit = 0;
+  while(value >= sub)
+  {
+    digit++;
+    value -= sub;
+  }
+  *buffer = DIGITS[digit];
+  return value;
 }
 
 // Converts the string argument str to an integer.
-int atoi(const char *str) {
-    int res = 0; // Initialize result
-    char negative = 0; // Initialize sign as positive
-    char i = 0; // Initialize index of first digit
+int atoi(const char* str)
+{
+  int res = 0; // Initialize result
+  char negative = 0; // Initialize sign as positive
+  char i = 0; // Initialize index of first digit
 
-    if (str[i] == '-') {
-        negative = 1;
-        i++;
-    }
-    // Iterate through all digits and update the result
-    for (; str[i]>='0' && str[i]<='9'; ++i)
-        res = res * 10 + str[i] - '0';
-    // Return result with sign
-    if(negative)
-        return -res;
-    else
-        return res;
+  if(str[i] == '-')
+  {
+    negative = 1;
+    i++;
+  }
+  // Iterate through all digits and update the result
+  for(; str[i]>='0' && str[i]<='9'; ++i)
+    res = res * 10 + str[i] - '0';
+  // Return result with sign
+  if(negative)
+    return -res;
+  else
+    return res;
 }
 
 // Returns the absolute value of int x.
-inline int abs(int x) {
-    if(x<0)
-        return -x;
-    else
-        return x;
+inline int abs(int x)
+{
+  if(x<0)
+    return -x;
+  else
+    return x;
 }
 
 // Returns the absolute value of long int x.
-inline long labs(long x) {
-    if(x<0)
-        return -x;
-    else
-        return x;
+inline long labs(long x)
+{
+  if(x<0)
+    return -x;
+  else
+    return x;
 }
 
 // The random state variable
@@ -292,14 +353,16 @@ volatile unsigned int rand_state = 1;
 // Uses an xorshift pseudorandom number generator that hits all different values
 // Information https://en.wikipedia.org/wiki/Xorshift
 // Source http://www.retroprogramming.com/2017/07/xorshift-pseudorandom-numbers-in-z80.html
-unsigned int rand() {
-    rand_state ^= rand_state << 7;
-    rand_state ^= rand_state >> 9;
-    rand_state ^= rand_state << 8;
-    return rand_state;
+unsigned int rand()
+{
+  rand_state ^= rand_state << 7;
+  rand_state ^= rand_state >> 9;
+  rand_state ^= rand_state << 8;
+  return rand_state;
 }
 
 // Seeds the random number generator used by the function rand.
-void srand(unsigned int seed) {
-    rand_state = seed;
+void srand(unsigned int seed)
+{
+  rand_state = seed;
 }

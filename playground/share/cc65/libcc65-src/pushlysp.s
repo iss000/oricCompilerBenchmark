@@ -5,26 +5,26 @@
 ;
 
 
-        .export         pushlysp
-        .import         pusheax
-        .importzp       sreg, c_sp
+              .export pushlysp
+              .import pusheax
+              .importzp sreg, c_sp
 
-.proc   pushlysp
+.proc         pushlysp
 
-        iny
-        iny
-        lda     (c_sp),y
-        iny
-        sta     sreg
-        lda     (c_sp),y
-        sta     sreg+1
-        dey
-        dey
-        lda     (c_sp),y
-        dey
-        tax
-        lda     (c_sp),y
-        jmp     pusheax
+              iny
+              iny
+              lda   (c_sp),y
+              iny
+              sta   sreg
+              lda   (c_sp),y
+              sta   sreg+1
+              dey
+              dey
+              lda   (c_sp),y
+              dey
+              tax
+              lda   (c_sp),y
+              jmp   pusheax
 
 .endproc
 

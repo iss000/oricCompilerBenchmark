@@ -13,7 +13,7 @@
    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
    GNU General Public License for more details.
 
-   You should have received a copy of the GNU General Public License 
+   You should have received a copy of the GNU General Public License
    along with this library; see the file COPYING. If not, write to the
    Free Software Foundation, 51 Franklin Street, Fifth Floor, Boston,
    MA 02110-1301, USA.
@@ -41,47 +41,47 @@
 
 // This implementation assumes that mbtowc() does not keep internal state
 // and that mbtowc() does not read beyond a terminating 0.
-size_t __mbstoc16s(char16_t *restrict c16s, const char *restrict s, size_t n)
+size_t __mbstoc16s(char16_t* restrict c16s, const char* restrict s, size_t n)
 {
-	size_t m = 0;
+  size_t m = 0;
 
-	for(;;)
-	{
-		int l;
-		wchar_t codepoint;
+  for(;;)
+  {
+    int l;
+    wchar_t codepoint;
 
-		l = mbtowc(&codepoint, s, MB_LEN_MAX);
+    l = mbtowc(&codepoint, s, MB_LEN_MAX);
 
-		if(l < 0)
-			return(-1);
-		else if(!l)
-		{
-			if(m < n)
-				*c16s = 0;
-			break;
-		}
+    if(l < 0)
+      return(-1);
+    else if(!l)
+    {
+      if(m < n)
+        *c16s = 0;
+      break;
+    }
 
-		if (codepoint <= 0xffff) // Basic multilingual plane
-		{
-			if (m >= n)
-				break;
+    if(codepoint <= 0xffff)  // Basic multilingual plane
+    {
+      if(m >= n)
+        break;
 
-			*c16s++ = codepoint;
-			m++;
-		}
-		else
-		{
-			if (m + 1 >= n)
-				break;
+      *c16s++ = codepoint;
+      m++;
+    }
+    else
+    {
+      if(m + 1 >= n)
+        break;
 
-			codepoint -= 0x100000;
-			*c16s++ = ((codepoint >> 10) & 0x3ff) + 0xd800;
-			*c16s++ = (codepoint & 0x3ff) + 0xdc00;
-			m += 2;
-		}
-		s += l;
-	}
-	
-	return(m);
+      codepoint -= 0x100000;
+      *c16s++ = ((codepoint >> 10) & 0x3ff) + 0xd800;
+      *c16s++ = (codepoint & 0x3ff) + 0xdc00;
+      m += 2;
+    }
+    s += l;
+  }
+
+  return(m);
 }
 

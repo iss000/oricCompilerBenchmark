@@ -38,93 +38,93 @@ static signed char _isdigit(const char c, unsigned char base)
 {
   unsigned char v;
 
-  if (c >= '0' && c <= '9')
+  if(c >= '0' && c <= '9')
     v = c - '0';
-  else if (c >= 'a' && c <='z')
+  else if(c >= 'a' && c <='z')
     v = c - 'a' + 10;
-  else if (c >= 'A' && c <='Z')
+  else if(c >= 'A' && c <='Z')
     v = c - 'A' + 10;
   else
     return (-1);
 
-  if (v >= base)
+  if(v >= base)
     return (-1);
 
   return (v);
 }
 
-unsigned long int strtoul(const char *nptr, char **endptr, int base)
+unsigned long int strtoul(const char* nptr, char** endptr, int base)
 {
-  const char *ptr = nptr;
+  const char* ptr = nptr;
   unsigned long int ret;
   bool range_error = false;
   bool neg = false;
 
-  while (isblank (*ptr))
+  while(isblank(*ptr))
     ptr++;
 
   // Handle sign.
   switch(*ptr)
-    {
+  {
     case '-':
       neg = true;
     case '+':
       ptr++;
-    }
+  }
 
   // base not specified.
-  if (!base)
+  if(!base)
+  {
+    if(!strncmp(ptr, "0x", 2) || !strncmp(ptr, "0X", 2))
     {
-      if (!strncmp (ptr, "0x", 2) || !strncmp (ptr, "0X", 2))
-        {
-          base = 16;
-          ptr += 2;
-        }
-      else if (*ptr == '0')
-        {
-          base = 8;
-          ptr++;
-        }
-      else
-        base = 10;
+      base = 16;
+      ptr += 2;
     }
+    else if(*ptr == '0')
+    {
+      base = 8;
+      ptr++;
+    }
+    else
+      base = 10;
+  }
   // Handle optional hex prefix.
-  else if (base == 16 && (!strncmp (ptr, "0x", 2) || !strncmp (ptr, "0X", 2)))
+  else if(base == 16 && (!strncmp(ptr, "0x", 2) || !strncmp(ptr, "0X", 2)))
     ptr += 2;
 
 
   // Empty sequence conversion error
-  if (_isdigit (*ptr, base) < 0)
-    {
-      if (endptr)
-        *endptr = (char*)nptr;
-      return (0);
-    }
+  if(_isdigit(*ptr, base) < 0)
+  {
+    if(endptr)
+      *endptr = (char*)nptr;
+    return (0);
+  }
 
-  for (ret = 0;; ptr++)
-    {
-      unsigned long int oldret;
-      signed char digit = _isdigit (*ptr, base);
+  for(ret = 0;; ptr++)
+  {
+    unsigned long int oldret;
+    signed char digit = _isdigit(*ptr, base);
 
-      if (digit < 0)
-        break;
+    if(digit < 0)
+      break;
 
-      oldret = ret;
-      ret *= base;
-      if (ret < oldret)
-        range_error = true;
+    oldret = ret;
+    ret *= base;
+    if(ret < oldret)
+      range_error = true;
 
-      ret += (unsigned char)digit;
-    }
+    ret += (unsigned char)digit;
+  }
 
-  if (endptr)
+  if(endptr)
     *endptr = (char*)ptr;
 
-  if (range_error)
-    {
-      errno = ERANGE;
-      return (ULONG_MAX);
-    }
+  if(range_error)
+  {
+    errno = ERANGE;
+    return (ULONG_MAX);
+  }
 
   return (neg ? -ret : ret);
 }

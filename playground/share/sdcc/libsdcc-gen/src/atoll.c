@@ -13,7 +13,7 @@
    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
    GNU General Public License for more details.
 
-   You should have received a copy of the GNU General Public License 
+   You should have received a copy of the GNU General Public License
    along with this library; see the file COPYING. If not, write to the
    Free Software Foundation, 51 Franklin Street, Fifth Floor, Boston,
    MA 02110-1301, USA.
@@ -32,20 +32,20 @@
 #include <stdbool.h>
 
 #ifdef __SDCC_LONGLONG
-long long int atoll(const char *nptr)
+long long int atoll(const char* nptr)
 {
   long long int ret = 0;
   bool neg;
 
-  while (isblank (*nptr))
+  while(isblank(*nptr))
     nptr++;
 
   neg = (*nptr == '-');
 
-  if (*nptr == '-' || *nptr == '+')
+  if(*nptr == '-' || *nptr == '+')
     nptr++;
 
-  while (isdigit (*nptr))
+  while(isdigit(*nptr))
     ret = ret * 10 + (*(nptr++) - '0');
 
   return (neg ? -ret : ret); // Since -LLONG_MIN is LLONG_MIN in sdcc, the result value always turns out ok.

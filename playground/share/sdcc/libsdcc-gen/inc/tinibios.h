@@ -13,7 +13,7 @@
    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
    GNU General Public License for more details.
 
-   You should have received a copy of the GNU General Public License 
+   You should have received a copy of the GNU General Public License
    along with this library; see the file COPYING. If not, write to the
    Free Software Foundation, 51 Franklin Street, Fifth Floor, Boston,
    MA 02110-1301, USA.
@@ -33,7 +33,7 @@
 #include <ds80c390.h>
 #include <time.h>
 
-void Serial0Init (unsigned long baud, unsigned char buffered);
+void Serial0Init(unsigned long baud, unsigned char buffered);
 char Serial0GetChar(void);
 void Serial0PutChar(char);
 char Serial0CharArrived(void);
@@ -43,7 +43,7 @@ void Serial0Flush(void);
 
 void Serial0SwitchToBuffered(void); /* ds400 only. */
 
-void Serial1Init (unsigned long baud, unsigned char buffered);
+void Serial1Init(unsigned long baud, unsigned char buffered);
 char Serial1GetChar(void);
 void Serial1PutChar(char);
 char Serial1CharArrived(void);
@@ -94,10 +94,10 @@ extern void LcdClear(void);
 extern void LcdHome(void);
 extern void LcdGoto(unsigned int collumnRow);
 extern void LcdPutChar(char c);
-extern void LcdPutString(char *string);
-extern void LcdLPutString(unsigned int collumnRow, char *string);
-extern void LcdPrintf(const char *format, ...) __reentrant;
-extern void LcdLPrintf(unsigned int collumnRow, const char *format, ...) __reentrant;
+extern void LcdPutString(char* string);
+extern void LcdLPutString(unsigned int collumnRow, char* string);
+extern void LcdPrintf(const char* format, ...) __reentrant;
+extern void LcdLPrintf(unsigned int collumnRow, const char* format, ...) __reentrant;
 
 /* from i2c390.c */
 #define I2C_BUFSIZE 128
@@ -105,10 +105,10 @@ extern char I2CReset(void);
 extern char I2CStart(void);
 extern char I2CStop(void);
 extern char I2CSendStop(char addr, char count,
-			char send_stop);
+                        char send_stop);
 extern char I2CReceive(char addr, char count);
 extern char I2CSendReceive(char addr, char tx_count,
-			   char rx_count);
+                           char rx_count);
 /*extern char I2CByteOut(char);*/
 /*extern void I2CDumpError(char);*/
 
@@ -122,12 +122,12 @@ extern char i2cReceiveBuffer[I2C_BUFSIZE];
 
 /* internal functions used by tinibios.c */
 unsigned char _sdcc_external_startup(void);
-void Serial0IrqHandler (void) __interrupt 4;
-void Serial1IrqHandler (void) __interrupt 7;
+void Serial0IrqHandler(void) __interrupt 4;
+void Serial1IrqHandler(void) __interrupt 7;
 
 #if !defined(__SDCC_ds400)
 void ClockInit();
-void ClockIrqHandler (void) __interrupt 1 __naked;
+void ClockIrqHandler(void) __interrupt 1 __naked;
 #endif
 
 #if defined(__SDCC_ds400)
@@ -138,12 +138,12 @@ void ClockIrqHandler (void) __interrupt 1 __naked;
    millisecond timer, and diddles the clock multiplier. */
 
 /* Values for the romInit "speed" parameter. */
-#define SPEED_1X	0 /* no clock multiplier, normal speed. */
-#define SPEED_2X	1 /* 2x clock multiplier. */
-#define SPEED_4X	2 /* 4x clock, DOESN'T WORK ON TINIm400! */
+#define SPEED_1X  0 /* no clock multiplier, normal speed. */
+#define SPEED_2X  1 /* 2x clock multiplier. */
+#define SPEED_4X  2 /* 4x clock, DOESN'T WORK ON TINIm400! */
 
 unsigned char romInit(unsigned char noisy,
-		      char speed);
+                      char speed);
 
 /* Install an interrupt handler. */
 void installInterrupt(void (*isrPtr)(void), unsigned char offset);

@@ -30,17 +30,17 @@
 
 #include <stdlib.h>
 
-char *strndup (const char *s, size_t n)
+char* strndup(const char* s, size_t n)
 {
-	size_t l = strlen (s);
-	if (l > n)
-		l = n;
-	char *r = malloc (l + 1);
-	if (r)
-	{
-		memcpy (r, s, l);
-		r[l] = 0;
-	}
-	return (r);
+  size_t l = strlen(s);
+  if(l > n)
+    l = n;
+  char* r = malloc(l + 1);
+  if(r)
+  {
+    memcpy(r, s, l);
+    r[l] = 0;
+  }
+  return (r);
 }
 

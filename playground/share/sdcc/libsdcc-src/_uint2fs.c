@@ -13,7 +13,7 @@
    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
    GNU General Public License for more details.
 
-   You should have received a copy of the GNU General Public License 
+   You should have received a copy of the GNU General Public License
    along with this library; see the file COPYING. If not, write to the
    Free Software Foundation, 51 Franklin Street, Fifth Floor, Boston,
    MA 02110-1301, USA.
@@ -35,23 +35,24 @@
 // float long __uint2fs (float x)
 static void dummy(void) __naked
 {
-	__asm
-	.globl	___uint2fs
-___uint2fs:
-	clr	a
-	mov	r4, dph
-	mov	r3, dpl
-	mov	r2, a
-	mov	r1, a
-	mov	a, #142
-	ljmp	ulong2fs_doit
-	__endasm;
+  __asm
+  .globl  ___uint2fs
+  ___uint2fs:
+  clr a
+  mov r4, dph
+  mov r3, dpl
+  mov r2, a
+  mov r1, a
+  mov a, #142
+  ljmp  ulong2fs_doit
+  __endasm;
 }
 
 #else
 
 /* convert unsigned int to float */
-float __uint2fs (unsigned int ui) {
+float __uint2fs(unsigned int ui)
+{
   return __ulong2fs(ui);
 }
 

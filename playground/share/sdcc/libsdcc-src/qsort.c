@@ -13,7 +13,7 @@
    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
    GNU General Public License for more details.
 
-   You should have received a copy of the GNU General Public License 
+   You should have received a copy of the GNU General Public License
    along with this library; see the file COPYING. If not, write to the
    Free Software Foundation, 51 Franklin Street, Fifth Floor, Boston,
    MA 02110-1301, USA.
@@ -30,32 +30,32 @@
 
 // Despite the name, this is an insertion sort, since it tends to be smaller in code size.
 
-static void swap(void *restrict dst, void *restrict src, size_t n)
+static void swap(void* restrict dst, void* restrict src, size_t n)
 {
-	unsigned char *restrict d = dst;
-	unsigned char *restrict s = src;
+  unsigned char* restrict d = dst;
+  unsigned char* restrict s = src;
 
-	while(n--)
-	{
-		unsigned char tmp = *d;
-		*d = *s;
-		*s = tmp;
-		d++;
-		s++;
-	}
+  while(n--)
+  {
+    unsigned char tmp = *d;
+    *d = *s;
+    *s = tmp;
+    d++;
+    s++;
+  }
 }
 
-void qsort(void *base, size_t nmemb, size_t size, int (*compar)(const void *, const void *) __reentrant)
+void qsort(void* base, size_t nmemb, size_t size, int (*compar)(const void*, const void*) __reentrant)
 {
-	unsigned char *b = base;
+  unsigned char* b = base;
 
-	if(nmemb <= 1)
-		return;
+  if(nmemb <= 1)
+    return;
 
-	for(unsigned char *i = base; i < b + nmemb * size; i += size)
-	{
-		for(unsigned char *j = i; (j > b) && (*compar)(j, j - size) < 0; j -= size)
-			swap(j, j - size, size);
-	}
+  for(unsigned char* i = base; i < b + nmemb * size; i += size)
+  {
+    for(unsigned char* j = i; (j > b) && (*compar)(j, j - size) < 0; j -= size)
+      swap(j, j - size, size);
+  }
 }
 

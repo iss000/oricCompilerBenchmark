@@ -13,7 +13,7 @@
    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
    GNU General Public License for more details.
 
-   You should have received a copy of the GNU General Public License 
+   You should have received a copy of the GNU General Public License
    along with this library; see the file COPYING. If not, write to the
    Free Software Foundation, 51 Franklin Street, Fifth Floor, Boston,
    MA 02110-1301, USA.
@@ -36,39 +36,39 @@
 // unsigned long __fs2ulong (float x)
 static void dummy(void) __naked
 {
-	__asm
-	.globl	___fs2ulong
-___fs2ulong:
-	mov	r7, #158
-	.globl	fs2ulong_begin
-fs2ulong_begin:
-	lcall	fsgetarg
-	jnb	sign_a, fs2ulong_int
-	ljmp	fs_return_zero
+  __asm
+  .globl  ___fs2ulong
+  ___fs2ulong:
+  mov r7, #158
+  .globl  fs2ulong_begin
+  fs2ulong_begin:
+  lcall fsgetarg
+  jnb sign_a, fs2ulong_int
+  ljmp  fs_return_zero
 
-fs2ulong_int:
-	clr	c
-	mov	a, r7
-	subb	a, exp_a
-	jnc	fs2ulong_int_ok
-	// if we get here, x >= 2^32
-	mov	a, #0xFF
-	mov	b, a
-	mov	dph, a
-	mov	dpl, a
-	ret
+  fs2ulong_int:
+  clr c
+  mov a, r7
+  subb  a, exp_a
+  jnc fs2ulong_int_ok
+  // if we get here, x >= 2^32
+  mov a, #0xFF
+  mov b, a
+  mov dph, a
+  mov dpl, a
+  ret
 
-fs2ulong_int_ok:
-	mov	r1, #0
-	lcall	fs_rshift_a
+  fs2ulong_int_ok:
+  mov r1, #0
+  lcall fs_rshift_a
 
-fs2ulong_done:
-	mov	dpl, r1
-	mov	dph, r2
-	mov	b, r3
-	mov	a, r4
-	ret
-	__endasm;
+  fs2ulong_done:
+  mov dpl, r1
+  mov dph, r2
+  mov b, r3
+  mov a, r4
+  ret
+  __endasm;
 }
 
 #else
@@ -99,21 +99,21 @@ union float_long
 };
 
 /* convert float to unsigned long */
-unsigned long 
-__fs2ulong (float a1)
+unsigned long
+__fs2ulong(float a1)
 {
   volatile union float_long fl1;
   volatile int exp;
   volatile long l;
-  
+
   fl1.f = a1;
-  
-  if (!fl1.l || SIGN(fl1.l))
+
+  if(!fl1.l || SIGN(fl1.l))
     return (0);
 
-  exp = EXP (fl1.l) - EXCESS - 24;
-  l = MANT (fl1.l);
-  
+  exp = EXP(fl1.l) - EXCESS - 24;
+  l = MANT(fl1.l);
+
   l >>= -exp;
 
   return l;

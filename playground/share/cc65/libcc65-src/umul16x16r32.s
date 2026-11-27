@@ -4,10 +4,10 @@
 ; CC65 runtime: 16x16 => 32 unsigned multiplication
 ;
 
-        .export         umul16x16r32, umul16x16r32m
-        .export         umul16x16r16, umul16x16r16m
+              .export umul16x16r32, umul16x16r32m
+              .export umul16x16r16, umul16x16r16m
 
-        .include        "zeropage.inc"
+              .include "zeropage.inc"
 
 
 ;---------------------------------------------------------------------------
@@ -27,37 +27,37 @@
 
 umul16x16r32:
 umul16x16r16:
-        sta     ptr3
-        stx     ptr3+1
+              sta   ptr3
+              stx   ptr3+1
 
 umul16x16r32m:
 umul16x16r16m:
-        lda     #0
-        sta     sreg+1
-        ldy     #16             ; Number of bits
+              lda   #0
+              sta   sreg+1
+              ldy   #16                 ; Number of bits
 
-        lsr     ptr1+1
-        ror     ptr1            ; Get first bit into carry
-@L0:    bcc     @L1
+              lsr   ptr1+1
+              ror   ptr1                ; Get first bit into carry
+@L0:          bcc   @L1
 
-        clc
-        adc     ptr3
-        tax
-        lda     ptr3+1
-        adc     sreg+1
-        sta     sreg+1
-        txa
+              clc
+              adc   ptr3
+              tax
+              lda   ptr3+1
+              adc   sreg+1
+              sta   sreg+1
+              txa
 
-@L1:    ror     sreg+1
-        ror     a
-        ror     ptr1+1
-        ror     ptr1
-        dey
-        bne     @L0
+@L1:          ror   sreg+1
+              ror   a
+              ror   ptr1+1
+              ror   ptr1
+              dey
+              bne   @L0
 
-        sta     sreg            ; Save byte 3
-        lda     ptr1            ; Load the result
-        ldx     ptr1+1
-        rts                     ; Done
+              sta   sreg                ; Save byte 3
+              lda   ptr1                ; Load the result
+              ldx   ptr1+1
+              rts                       ; Done
 
 

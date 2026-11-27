@@ -28,18 +28,20 @@
 
 #include <string.h>
 
-char * strpbrk ( const char * string, const char * control )
+char* strpbrk(const char* string, const char* control)
 {
-	char *ret = NULL;
-	register char ch;
+  char* ret = NULL;
+  register char ch;
 
-	while (ch = *control) {
-		char * p = strchr(string, ch);
-		if (p != NULL && (ret == NULL || p < ret)) {
-			ret = p;
-		}
-		control++;
-	}
+  while(ch = *control)
+  {
+    char* p = strchr(string, ch);
+    if(p != NULL && (ret == NULL || p < ret))
+    {
+      ret = p;
+    }
+    control++;
+  }
 
-	return (ret);
+  return (ret);
 }

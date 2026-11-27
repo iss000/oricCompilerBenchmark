@@ -13,7 +13,7 @@
    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
    GNU General Public License for more details.
 
-   You should have received a copy of the GNU General Public License 
+   You should have received a copy of the GNU General Public License
    along with this library; see the file COPYING. If not, write to the
    Free Software Foundation, 51 Franklin Street, Fifth Floor, Boston,
    MA 02110-1301, USA.
@@ -27,26 +27,26 @@
 -------------------------------------------------------------------------*/
 
 static void
-dummy (void) __naked
+dummy(void) __naked
 {
-// void _decdptr (char *gptr)
-/* the return value is already in dph/dpl */
-        __asm
-        .globl  __decdptr
-__decdptr:
+  // void _decdptr (char *gptr)
+  /* the return value is already in dph/dpl */
+  __asm
+  .globl  __decdptr
+  __decdptr:
 
 #ifdef __SDCC_ds390
-        orl     dps, #0xc0
-        inc     dptr
-        anl     dps, #0x3f
+  orl     dps, #0xc0
+  inc     dptr
+  anl     dps, #0x3f
 #else
-        xch     a,dpl
-        jnz     00001$
-        dec     dph
-00001$:
-        dec     a
-        xch     a,dpl
+  xch     a,dpl
+  jnz     00001$
+  dec     dph
+  00001$:
+  dec     a
+  xch     a,dpl
 #endif
-        ret
-        __endasm;
+  ret
+  __endasm;
 }

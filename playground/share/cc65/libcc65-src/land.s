@@ -5,42 +5,42 @@
 ; CC65 runtime: and on longs
 ;
 
-        .export         tosand0ax, tosandeax
-        .import         addysp1
-        .importzp       c_sp, sreg, tmp1
+              .export tosand0ax, tosandeax
+              .import addysp1
+              .importzp c_sp, sreg, tmp1
 
 tosand0ax:
-.if .cap(CPU_HAS_STZ)
-        stz     sreg
-        stz     sreg+1
+.if           .cap(cpu_has_stz)
+              stz   sreg
+              stz   sreg+1
 .else
-        ldy     #$00
-        sty     sreg
-        sty     sreg+1
+              ldy   #$00
+              sty   sreg
+              sty   sreg+1
 .endif
 
 tosandeax:
-.if .cap(CPU_HAS_ZPIND)
-        and     (c_sp)          ; byte 0
-        ldy     #1
+.if           .cap(cpu_has_zpind)
+              and   (c_sp)              ; byte 0
+              ldy   #1
 .else
-        ldy     #0
-        and     (c_sp),y        ; byte 0
-        iny
+              ldy   #0
+              and   (c_sp),y            ; byte 0
+              iny
 .endif
-        sta     tmp1
-        txa
-        and     (c_sp),y        ; byte 1
-        tax
-        iny
-        lda     sreg
-        and     (c_sp),y        ; byte 2
-        sta     sreg
-        iny
-        lda     sreg+1
-        and     (c_sp),y        ; byte 3
-        sta     sreg+1
+              sta   tmp1
+              txa
+              and   (c_sp),y            ; byte 1
+              tax
+              iny
+              lda   sreg
+              and   (c_sp),y            ; byte 2
+              sta   sreg
+              iny
+              lda   sreg+1
+              and   (c_sp),y            ; byte 3
+              sta   sreg+1
 
-        lda     tmp1
-        jmp     addysp1
+              lda   tmp1
+              jmp   addysp1
 

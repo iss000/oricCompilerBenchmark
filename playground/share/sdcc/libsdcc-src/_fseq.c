@@ -13,7 +13,7 @@
    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
    GNU General Public License for more details.
 
-   You should have received a copy of the GNU General Public License 
+   You should have received a copy of the GNU General Public License
    along with this library; see the file COPYING. If not, write to the
    Free Software Foundation, 51 Franklin Street, Fifth Floor, Boston,
    MA 02110-1301, USA.
@@ -36,20 +36,20 @@
 // char __fseq (float a, float b)
 static void dummy(void) __naked
 {
-	__asm
-	.globl	___fseq
-___fseq:
-	mov	r7, a
-	mov	r0, sp
-	dec	r0
-	dec	r0
-	lcall	fs_check_negative_zeros
-	lcall	fs_compare_uint32
-	mov	a, r1
-	xrl	a, #1
-	mov	dpl, a
-	ret
-	__endasm;
+  __asm
+  .globl  ___fseq
+  ___fseq:
+  mov r7, a
+  mov r0, sp
+  dec r0
+  dec r0
+  lcall fs_check_negative_zeros
+  lcall fs_compare_uint32
+  mov a, r1
+  xrl a, #1
+  mov dpl, a
+  ret
+  __endasm;
 }
 
 #else
@@ -73,24 +73,24 @@ ___fseq:
 /* (c)2000/2001: hacked a little by johan.knol@iduna.nl for sdcc */
 
 union float_long
-  {
-    float f;
-    long l;
-  };
+{
+  float f;
+  long l;
+};
 
 /* compare two floats */
 char
-__fseq (float a1, float a2)
+__fseq(float a1, float a2)
 {
   volatile union float_long fl1, fl2;
 
   fl1.f = a1;
   fl2.f = a2;
 
-  if (fl1.l == fl2.l)
+  if(fl1.l == fl2.l)
     return (1);
   //if (((fl1.l | fl2.l) & 0x7FFFFFFF) == 0) // Slightly faster, but needs an additional temporary (4B of RAM)
-  if ((fl1.l & 0x7fffffff) == 0 && (fl2.l & 0x7fffffff) == 0)
+  if((fl1.l & 0x7fffffff) == 0 && (fl2.l & 0x7fffffff) == 0)
     return (1);
   return (0);
 }

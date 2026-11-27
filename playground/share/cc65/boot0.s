@@ -1,15 +1,15 @@
-.setcpu		      "6502"
-.autoimport     on
-.case		        on
-.debuginfo	    off
+.setcpu       "6502"
+.autoimport   on
+.case         on
+.debuginfo    off
 
-.importzp       sp
+.importzp     sp
 
 ; .importzp       sreg, regsave, regbank
 ; .importzp       tmp1, tmp2, tmp3, tmp4, ptr1, ptr2, ptr3, ptr4
 
-.export         __STARTUP__ ; required and used internally
-.import         _main
+.export       __startup__               ; required and used internally
+.import       _main
 
 ; .segment        "ZEROPAGE"
 ;
@@ -27,13 +27,13 @@
 ; ptr3:           .res  2
 ; ptr4:           .res  2
 
-.segment        "STARTUP"
+.segment "STARTUP"
 
 __STARTUP__:
 _start:
-	              lda 	#<__stack
-	              sta 	sp
-	              lda 	#>__stack
-	              sta 	sp+1
+              lda   #<__stack
+              sta   sp
+              lda   #>__stack
+              sta   sp+1
 
-								jmp		_main
+              jmp   _main

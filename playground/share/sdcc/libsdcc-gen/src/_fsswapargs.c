@@ -13,7 +13,7 @@
    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
    GNU General Public License for more details.
 
-   You should have received a copy of the GNU General Public License 
+   You should have received a copy of the GNU General Public License
    along with this library; see the file COPYING. If not, write to the
    Free Software Foundation, 51 Franklin Street, Fifth Floor, Boston,
    MA 02110-1301, USA.
@@ -36,34 +36,34 @@
 
 static void dummy(void) __naked
 {
-	__asm
-	.globl	fs_swap_a_b
-fs_swap_a_b:
-	mov	a, exp_a
-	xch	a, exp_b
-	mov	exp_a, a
-	// is there a faster way to swap these 2 bits???
-	// this trick with psw can play havoc with the resiter bank setting
-	// mov	a, psw
-	// swap	a		// depends on sign bits in psw.1 & psw.5
-	// mov	psw, a
-	mov	c, sign_a
-	rlc	a
-	mov	c, sign_b
-	mov	sign_a, c
-	rrc	a
-	mov	sign_b, c
-	mov	a, r4
-	xch	a, r7
-	mov	r4, a
-	mov	a, r3
-	xch	a, r6
-	mov	r3, a
-	mov	a, r2
-	xch	a, r5
-	mov	r2, a
-	ret
-	__endasm;
+  __asm
+  .globl  fs_swap_a_b
+  fs_swap_a_b:
+  mov a, exp_a
+  xch a, exp_b
+  mov exp_a, a
+  // is there a faster way to swap these 2 bits???
+  // this trick with psw can play havoc with the resiter bank setting
+  // mov  a, psw
+  // swap a   // depends on sign bits in psw.1 & psw.5
+  // mov  psw, a
+  mov c, sign_a
+  rlc a
+  mov c, sign_b
+  mov sign_a, c
+  rrc a
+  mov sign_b, c
+  mov a, r4
+  xch a, r7
+  mov r4, a
+  mov a, r3
+  xch a, r6
+  mov r3, a
+  mov a, r2
+  xch a, r5
+  mov r2, a
+  ret
+  __endasm;
 }
 
 #endif

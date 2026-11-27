@@ -4,9 +4,9 @@
  * @brief Contains the POSIX implementation of errno, which contains the last error detected.
  * @version 0.1
  * @date 2023-03-18
- * 
+ *
  * @copyright Copyright (c) 2023
- * 
+ *
  */
 
 /// @brief  We POSIX standard specifies errno to be an int. We refer to it as part of the header file.

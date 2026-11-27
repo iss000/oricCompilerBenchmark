@@ -28,18 +28,18 @@
 
 #include <string.h>
 
-char * strncat ( char * front, const char * back, size_t count )
+char* strncat(char* front, const char* back, size_t count)
 {
-	char *start = front;
+  char* start = front;
 
-	while (*front++);
+  while(*front++);
 
-	front--;
+  front--;
 
-	while (count--)
-		if (!(*front++ = *back++))
-			return(start);
+  while(count--)
+    if(!(*front++ = *back++))
+      return(start);
 
-	*front = '\0';
-	return(start);
+  *front = '\0';
+  return(start);
 }

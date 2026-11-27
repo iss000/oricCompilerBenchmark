@@ -28,18 +28,19 @@
 
 #include <string.h>
 
-size_t strcspn ( const char * string, const char * control )
+size_t strcspn(const char* string, const char* control)
 {
-	register size_t count = 0;
-	register char ch;
+  register size_t count = 0;
+  register char ch;
 
-	while (ch = *string) {
-		if (strchr(control,ch))
-			break;
-		else
-			count++;
-			string++;
-	}
+  while(ch = *string)
+  {
+    if(strchr(control,ch))
+      break;
+    else
+      count++;
+    string++;
+  }
 
-	return count;
-}  
+  return count;
+}

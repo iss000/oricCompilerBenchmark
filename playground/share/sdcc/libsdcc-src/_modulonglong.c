@@ -15,7 +15,7 @@
    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
    GNU General Public License for more details.
 
-   You should have received a copy of the GNU General Public License 
+   You should have received a copy of the GNU General Public License
    along with this library; see the file COPYING. If not, write to the
    Free Software Foundation, 51 Franklin Street, Fifth Floor, Boston,
    MA 02110-1301, USA.
@@ -35,27 +35,27 @@
 #define MSB_SET(x) ((x >> (8*sizeof(x)-1)) & 1)
 
 unsigned long long
-_modulonglong (unsigned long long a, unsigned long long b)
+_modulonglong(unsigned long long a, unsigned long long b)
 {
   unsigned char count = 0;
 
-  while (!MSB_SET(b))
+  while(!MSB_SET(b))
   {
-     b <<= 1;
-     if (b > a)
-     {
-        b >>=1;
-        break;
-     }
-     count++;
+    b <<= 1;
+    if(b > a)
+    {
+      b >>=1;
+      break;
+    }
+    count++;
   }
   do
   {
-    if (a >= b)
+    if(a >= b)
       a -= b;
     b >>= 1;
   }
-  while (count--);
+  while(count--);
 
   return a;
 }

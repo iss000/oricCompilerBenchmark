@@ -28,26 +28,30 @@
 
 
 // Little-endian
-union uu {
-	struct { unsigned char lo,hi ;} s;
-        unsigned int t;
+union uu
+{
+  struct
+  {
+    unsigned char lo,hi ;
+  } s;
+  unsigned int t;
 };
 
 int
-_mulint (int a, int b)
+_mulint(int a, int b)
 {
-#if !defined(__SDCC_STACK_AUTO) && (defined(__SDCC_MODEL_LARGE) || defined(__SDCC_ds390))	// still needed for large
-	union uu __xdata *x;
-	union uu __xdata *y;
-	union uu t;
-        x = (union uu __xdata *)&a;
-        y = (union uu __xdata *)&b;
+#if !defined(__SDCC_STACK_AUTO) && (defined(__SDCC_MODEL_LARGE) || defined(__SDCC_ds390)) // still needed for large
+  union uu __xdata *x;
+  union uu __xdata *y;
+  union uu t;
+  x = (union uu __xdata *)&a;
+  y = (union uu __xdata *)&b;
 #else
-	register union uu *x;
-	register union uu *y;
-	union uu t;
-        x = (union uu *)&a;
-        y = (union uu *)&b;
+  register union uu *x;
+  register union uu *y;
+  union uu t;
+  x = (union uu *)&a;
+  y = (union uu *)&b;
 #endif
 
   // sdcc is bad at handling union accesses. So we use (unsigned char)a instead of x->s.lo here.

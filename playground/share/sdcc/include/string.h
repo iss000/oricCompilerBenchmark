@@ -36,7 +36,7 @@
 
 #ifndef __SIZE_T_DEFINED
 # define __SIZE_T_DEFINED
-  typedef unsigned int size_t;
+typedef unsigned int size_t;
 #endif
 
 /* Bounds-checking interfaces from annex K of the C11 standard. */
@@ -63,66 +63,66 @@ typedef int errno_t;
 /* Todo: fix the "restrict" stuff for C99 compliance. */
 
 /* Copying functions: */
-void *memccpy (void */*restrict*/ dst, const void */*restict*/ src, int c, size_t n);
-extern void *memcpy (void * /*restrict */ dest, const void * /*restrict*/ src, size_t n);
+void* memccpy(void* /*restrict*/ dst, const void* /*restict*/ src, int c, size_t n);
+extern void* memcpy(void* /*restrict */ dest, const void* /*restrict*/ src, size_t n);
 #if defined(__SDCC_z80) || defined(__SDCC_z180) || defined(__SDCC_r2k) || defined(__SDCC_r3ka)
-extern void *memmove (void *dest, const void *src, size_t n) __preserves_regs(iyl, iyh);
+extern void* memmove(void* dest, const void* src, size_t n) __preserves_regs(iyl, iyh);
 #else
-extern void *memmove (void *dest, const void *src, size_t n);
+extern void* memmove(void* dest, const void* src, size_t n);
 #endif
 #if defined(__SDCC_z80) || defined(__SDCC_z180) || defined(__SDCC_r2k) || defined(__SDCC_r3ka) || defined(__SDCC_tlcs90) || defined (__SDCC_ez80_z80)
-extern char *strcpy (char * /*restrict*/ dest, const char * /*restrict*/ src) __preserves_regs(iyl, iyh);
+extern char* strcpy(char* /*restrict*/ dest, const char* /*restrict*/ src) __preserves_regs(iyl, iyh);
 #else
-extern char *strcpy (char * /*restrict*/ dest, const char * /*restrict*/ src);
+extern char* strcpy(char* /*restrict*/ dest, const char* /*restrict*/ src);
 #endif
-extern char *strncpy (char * /*restrict*/ dest, const char * /*restrict*/ src, size_t n);
+extern char* strncpy(char* /*restrict*/ dest, const char* /*restrict*/ src, size_t n);
 
 /* Concatenation functions: */
-extern char *strcat (char * /*restrict*/ dest, const char * /*restrict*/ src);
-extern char *strncat (char * /*restrict*/ dest, const char * /*restrict*/ src, size_t n);
+extern char* strcat(char* /*restrict*/ dest, const char* /*restrict*/ src);
+extern char* strncat(char* /*restrict*/ dest, const char* /*restrict*/ src, size_t n);
 
 /* C2X Duplication functions */
-extern char *strdup (const char *s);
-extern char *strndup (const char *s, size_t n);
+extern char* strdup(const char* s);
+extern char* strndup(const char* s, size_t n);
 
 /* Comparison functions: */
-extern int memcmp (const void *s1, const void *s2, size_t n);
-extern int strcmp (const char *s1, const char *s2);
+extern int memcmp(const void* s1, const void* s2, size_t n);
+extern int strcmp(const char* s1, const char* s2);
 #define strcoll(s1, s2) strcmp(s1, s2)
 /*int strcoll(const char *s1, const char *s2) {return strcmp(s1, s2);}*/
-extern int strncmp (const char *s1, const char *s2, size_t n);
-extern size_t strxfrm (char *dest, const char *src, size_t n);
+extern int strncmp(const char* s1, const char* s2, size_t n);
+extern size_t strxfrm(char* dest, const char* src, size_t n);
 
 /* Search functions: */
-extern void *memchr (const void *s, int c, size_t n);
+extern void* memchr(const void* s, int c, size_t n);
 #ifdef __SDCC_BROKEN_STRING_FUNCTIONS
-extern char *strchr (const char *s, char c); /* c should be int according to standard. */
+extern char* strchr(const char* s, char c);  /* c should be int according to standard. */
 #else
-extern char *strchr (const char *s, int c);
+extern char* strchr(const char* s, int c);
 #endif
-extern size_t strcspn(const char *s, const char *reject);
-extern char *strpbrk(const char *s, const char *accept);
+extern size_t strcspn(const char* s, const char* reject);
+extern char* strpbrk(const char* s, const char* accept);
 #ifdef __SDCC_BROKEN_STRING_FUNCTIONS
-extern char *strrchr(const char *s, char c); /* c should be int according to standard. */
+extern char* strrchr(const char* s, char c); /* c should be int according to standard. */
 #else
-extern char *strrchr(const char *s, int c);
+extern char* strrchr(const char* s, int c);
 #endif
-extern size_t strspn (const char *s, const char *accept);
-extern char *strstr (const char *haystack, const char *needle);
-extern char *strtok (char * /* restrict*/ str, const char * /*restrict*/ delim);
+extern size_t strspn(const char* s, const char* accept);
+extern char* strstr(const char* haystack, const char* needle);
+extern char* strtok(char* /* restrict*/ str, const char* /*restrict*/ delim);
 
 /* Miscanelleous functions: */
 #ifdef __SDCC_BROKEN_STRING_FUNCTIONS
-extern void *memset (void *s, unsigned char c, size_t n); /* c should be int according to standard. */
+extern void* memset(void* s, unsigned char c, size_t n);  /* c should be int according to standard. */
 #else
-extern void *memset (void *s, int c, size_t n);
+extern void* memset(void* s, int c, size_t n);
 #endif
 
 /* extern char *strerror(int errnum); */
 #if defined(__SDCC_z80) || defined(__SDCC_z180) || defined(__SDCC_tlcs90) || defined (__SDCC_ez80_z80)
-extern size_t strlen (const char *s) __preserves_regs(d, e, iyl, iyh);
+extern size_t strlen(const char* s) __preserves_regs(d, e, iyl, iyh);
 #else
-extern size_t strlen (const char *s);
+extern size_t strlen(const char* s);
 #endif
 
 #ifdef __SDCC_ds390
@@ -136,7 +136,7 @@ extern void __xdata * memcpyx(void __xdata *, void __xdata *, int) __naked;
 #define strchr(s, c) __builtin_strchr(s, c)
 #define memset(dst, c, n) __builtin_memset(dst, c, n)
 #else
-extern void *__memcpy (void * /*restrict */ dest, const void * /*restrict*/ src, size_t n);
+extern void* __memcpy(void* /*restrict */ dest, const void* /*restrict*/ src, size_t n);
 #define memcpy(dst, src, n) __memcpy(dst, src, n)
 #endif
 

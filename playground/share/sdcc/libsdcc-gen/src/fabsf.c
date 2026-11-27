@@ -33,9 +33,9 @@
 
 float fabsf(float x) _FLOAT_FUNC_REENTRANT
 {
-    union float_long fl;
+  union float_long fl;
 
-    fl.f = x;
-    fl.l &= 0x7fffffff;
-    return fl.f;
+  fl.f = x;
+  fl.l &= 0x7fffffff;
+  return fl.f;
 }

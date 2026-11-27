@@ -13,7 +13,7 @@
    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
    GNU General Public License for more details.
 
-   You should have received a copy of the GNU General Public License 
+   You should have received a copy of the GNU General Public License
    along with this library; see the file COPYING. If not, write to the
    Free Software Foundation, 51 Franklin Street, Fifth Floor, Boston,
    MA 02110-1301, USA.
@@ -28,40 +28,40 @@
 
 #include <stdio.h>
 
-char *
-gets (char *s)
+char*
+gets(char* s)
 {
   char c;
   unsigned int count = 0;
 
-  while (1)
+  while(1)
+  {
+    c = getchar();
+    switch(c)
     {
-      c = getchar ();
-      switch(c)
+      case '\b': /* backspace */
+        if(count)
         {
-        case '\b': /* backspace */
-          if (count)
-            {
-              putchar ('\b');
-              putchar (' ');
-	      putchar ('\b');
-	      --s;
-	      --count;
-            }
-          break;
-
-        case '\n':
-        case '\r': /* CR or LF */
-          putchar ('\r');
-          putchar ('\n');
-          *s = 0;
-          return s;
-
-        default:
-          *s++ = c;
-          ++count;
-          putchar (c);
-          break;
+          putchar('\b');
+          putchar(' ');
+          putchar('\b');
+          --s;
+          --count;
         }
+        break;
+
+      case '\n':
+      case '\r': /* CR or LF */
+        putchar('\r');
+        putchar('\n');
+        *s = 0;
+        return s;
+
+      default:
+        *s++ = c;
+        ++count;
+        putchar(c);
+        break;
     }
+  }
 }

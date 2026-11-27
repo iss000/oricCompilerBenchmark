@@ -37,109 +37,109 @@
 // float __fsadd (float a, float b) __reentrant
 static void dummy(void) __naked
 {
-	__asm
+  __asm
 
-	// extract the two inputs, placing them into:
-	//      sign     exponent   mantissa
-	//      ----     --------   --------
-	//  a:  sign_a   exp_a      r4/r3/r2
-	//  b:  sign_b   exp_b      r7/r6/r5
-	//
-	// r1: used to extend precision of a's mantissa
-	// r0: general purpose loop counter
+  // extract the two inputs, placing them into:
+  //      sign     exponent   mantissa
+  //      ----     --------   --------
+  //  a:  sign_a   exp_a      r4/r3/r2
+  //  b:  sign_b   exp_b      r7/r6/r5
+  //
+  // r1: used to extend precision of a's mantissa
+  // r0: general purpose loop counter
 
-	.globl	___fsadd
-___fsadd:
-	lcall	fsgetargs
+  .globl  ___fsadd
+  ___fsadd:
+  lcall fsgetargs
 
-	.globl	fsadd_direct_entry
-fsadd_direct_entry:
-	// we're going to extend mantissa to 32 bits temporarily
-	mov	r1, #0
+  .globl  fsadd_direct_entry
+  fsadd_direct_entry:
+  // we're going to extend mantissa to 32 bits temporarily
+  mov r1, #0
 
-	// which exponent is greater?
-	mov	a, exp_b
-	cjne	a, exp_a, 00005$
-	sjmp	00011$
-00005$:	jnc	00010$
+  // which exponent is greater?
+  mov a, exp_b
+  cjne  a, exp_a, 00005$
+  sjmp  00011$
+  00005$: jnc 00010$
 
-	// a's exponent was greater, so shift b's mantissa
-	lcall	fs_swap_a_b
+  // a's exponent was greater, so shift b's mantissa
+  lcall fs_swap_a_b
 
-00010$:
-	// b's exponent was greater, so shift a's mantissa
-	mov	a, exp_b
-	clr	c
-	subb	a, exp_a
-	lcall	fs_rshift_a	// acc has # of shifts to do
+  00010$:
+  // b's exponent was greater, so shift a's mantissa
+  mov a, exp_b
+  clr c
+  subb  a, exp_a
+  lcall fs_rshift_a // acc has # of shifts to do
 
-00011$:
-	// decide if we need to add or subtract
-	// sign_a and sign_b are stored in the flag bits of psw,
-	// so this little trick checks if the arguements have the
-	// same sign.
-	mov	a, psw
-	swap	a
-	xrl	a, psw
-	jb	acc.1, 00022$
+  00011$:
+  // decide if we need to add or subtract
+  // sign_a and sign_b are stored in the flag bits of psw,
+  // so this little trick checks if the arguements have the
+  // same sign.
+  mov a, psw
+  swap  a
+  xrl a, psw
+  jb  acc.1, 00022$
 
-00020$:
-	// add the mantissas (both positive or both negative)
-	mov	a, r2
-	add	a, r5
-	mov	r2, a
-	mov	a, r3
-	addc	a, r6
-	mov	r3, a
-	mov	a, r4
-	addc	a, r7
-	mov	r4, a
-	// check for overflow past 24 bits
-	jnc	00021$
-	mov	a, #1
-	lcall	fs_rshift_a
-	mov	a, r4
-	orl	a, #0x80
-	mov	r4, a
-00021$:
-	ljmp	fs_round_and_return
+  00020$:
+  // add the mantissas (both positive or both negative)
+  mov a, r2
+  add a, r5
+  mov r2, a
+  mov a, r3
+  addc  a, r6
+  mov r3, a
+  mov a, r4
+  addc  a, r7
+  mov r4, a
+  // check for overflow past 24 bits
+  jnc 00021$
+  mov a, #1
+  lcall fs_rshift_a
+  mov a, r4
+  orl a, #0x80
+  mov r4, a
+  00021$:
+  ljmp  fs_round_and_return
 
 
 
-00022$:
-	// subtract the mantissas (one of them is negative)
-	clr	c
-	mov	a, r2
-	subb	a, r5
-	mov	r2, a
-	mov	a, r3
-	subb	a, r6
-	mov	r3, a
-	mov	a, r4
-	subb	a, r7
-	mov	r4, a
-	jnc	00025$
-	// if we get a negative result, turn it positive and
-	// flip the sign bit
-	clr	c
-	clr	a
-	subb	a, r1
-	mov	r1, a
-	clr	a
-	subb	a, r2
-	mov	r2, a
-	clr	a
-	subb	a, r3
-	mov	r3, a
-	clr	a
-	subb	a, r4
-	mov	r4, a
-	cpl	sign_a
-00025$:
-	lcall	fs_normalize_a
-	ljmp	fs_round_and_return
+  00022$:
+  // subtract the mantissas (one of them is negative)
+  clr c
+  mov a, r2
+  subb  a, r5
+  mov r2, a
+  mov a, r3
+  subb  a, r6
+  mov r3, a
+  mov a, r4
+  subb  a, r7
+  mov r4, a
+  jnc 00025$
+  // if we get a negative result, turn it positive and
+  // flip the sign bit
+  clr c
+  clr a
+  subb  a, r1
+  mov r1, a
+  clr a
+  subb  a, r2
+  mov r2, a
+  clr a
+  subb  a, r3
+  mov r3, a
+  clr a
+  subb  a, r4
+  mov r4, a
+  cpl sign_a
+  00025$:
+  lcall fs_normalize_a
+  ljmp  fs_round_and_return
 
-	__endasm;
+  __endasm;
 }
 
 #else
@@ -161,13 +161,13 @@ fsadd_direct_entry:
 */
 
 union float_long
-  {
-    float f;
-    unsigned long l;
-  };
+{
+  float f;
+  unsigned long l;
+};
 
 /* add two floats */
-float __fsadd (float a1, float a2)
+float __fsadd(float a1, float a2)
 {
   long mant1, mant2;
   long _AUTOMEM *pfl1;
@@ -176,61 +176,63 @@ float __fsadd (float a1, float a2)
   bool sign = false;
 
   pfl2 = (long _AUTOMEM *)&a2;
-  exp2 = EXP (*pfl2);
-  mant2 = MANT (*pfl2) << 4;
-  if (SIGN (*pfl2))
+  exp2 = EXP(*pfl2);
+  mant2 = MANT(*pfl2) << 4;
+  if(SIGN(*pfl2))
     mant2 = -mant2;
   /* check for zero args */
-  if (!*pfl2)
+  if(!*pfl2)
     return (a1);
 
   pfl1 = (long _AUTOMEM *)&a1;
-  exp1 = EXP (*pfl1);
-  mant1 = MANT (*pfl1) << 4;
-  if (SIGN(*pfl1))
-  if (*pfl1 & 0x80000000)
-    mant1 = -mant1;
+  exp1 = EXP(*pfl1);
+  mant1 = MANT(*pfl1) << 4;
+  if(SIGN(*pfl1))
+    if(*pfl1 & 0x80000000)
+      mant1 = -mant1;
   /* check for zero args */
-  if (!*pfl1)
+  if(!*pfl1)
     return (a2);
 
   expd = exp1 - exp2;
-  if (expd > 25)
+  if(expd > 25)
     return (a1);
-  if (expd < -25)
+  if(expd < -25)
     return (a2);
 
-  if (expd < 0)
-    {
-      expd = -expd;
-      exp1 += expd;
-      mant1 >>= expd;
-    }
+  if(expd < 0)
+  {
+    expd = -expd;
+    exp1 += expd;
+    mant1 >>= expd;
+  }
   else
-    {
-      mant2 >>= expd;
-    }
+  {
+    mant2 >>= expd;
+  }
   mant1 += mant2;
 
   sign = false;
 
-  if (mant1 < 0)
-    {
-      mant1 = -mant1;
-      sign = true;
-    }
-  else if (!mant1)
+  if(mant1 < 0)
+  {
+    mant1 = -mant1;
+    sign = true;
+  }
+  else if(!mant1)
     return (0);
 
   /* normalize */
-  while (mant1 < (HIDDEN<<4)) {
+  while(mant1 < (HIDDEN<<4))
+  {
     mant1 <<= 1;
     exp1--;
   }
 
   /* round off */
-  while (mant1 & 0xf0000000) {
-    if (mant1&1)
+  while(mant1 & 0xf0000000)
+  {
+    if(mant1&1)
       mant1 += 2;
     mant1 >>= 1;
     exp1++;
@@ -240,12 +242,12 @@ float __fsadd (float a1, float a2)
   mant1 &= ~(HIDDEN<<4);
 
   /* pack up and go home */
-  if (exp1 >= 0x100)
+  if(exp1 >= 0x100)
     *pfl1 = (sign ? (SIGNBIT | __INFINITY) : __INFINITY);
-  else if (exp1 < 0)
+  else if(exp1 < 0)
     *pfl1 = 0;
   else
-    *pfl1 = PACK (sign ? SIGNBIT : 0 , exp1, mant1>>4);
+    *pfl1 = PACK(sign ? SIGNBIT : 0, exp1, mant1>>4);
   return (a1);
 }
 

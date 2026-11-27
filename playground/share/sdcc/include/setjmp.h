@@ -29,26 +29,26 @@
 #ifndef __SDCC_SETJMP_H
 #define __SDCC_SETJMP_H
 
-#define SP_SIZE		1
+#define SP_SIZE   1
 
 #ifdef __SDCC_STACK_AUTO
-#define BP_SIZE		SP_SIZE
+#define BP_SIZE   SP_SIZE
 #else
-#define BP_SIZE		0
+#define BP_SIZE   0
 #endif
 
 #ifdef __SDCC_USE_XSTACK
-#define SPX_SIZE	1
+#define SPX_SIZE  1
 #else
-#define SPX_SIZE	0
+#define SPX_SIZE  0
 #endif
 
-#define BPX_SIZE	SPX_SIZE
+#define BPX_SIZE  SPX_SIZE
 
 #ifdef __SDCC_MODEL_HUGE
-#define RET_SIZE	3
+#define RET_SIZE  3
 #else
-#define RET_SIZE	2
+#define RET_SIZE  2
 #endif
 
 #if defined (__SDCC_z80) || defined (__SDCC_z180) || defined (__SDCC_r2k) || defined (__SDCC_r3ka) || defined (__SDCC_tlcs90) || defined (__SDCC_ez80_z80)
@@ -63,7 +63,7 @@ typedef unsigned char jmp_buf[3]; /* 1 for the stack pointer, 2 for the return a
 typedef unsigned char jmp_buf[RET_SIZE + SP_SIZE + BP_SIZE + SPX_SIZE + BPX_SIZE];
 #endif
 
-int __setjmp (jmp_buf);
+int __setjmp(jmp_buf);
 
 /* C99 might require setjmp to be a macro. The standard seems self-contradicting on this issue. */
 /* However, it is clear that the standards allow setjmp to be a macro. */

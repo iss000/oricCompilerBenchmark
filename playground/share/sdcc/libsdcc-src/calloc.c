@@ -13,7 +13,7 @@
    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
    GNU General Public License for more details.
 
-   You should have received a copy of the GNU General Public License 
+   You should have received a copy of the GNU General Public License
    along with this library; see the file COPYING. If not, write to the
    Free Software Foundation, 51 Franklin Street, Fifth Floor, Boston,
    MA 02110-1301, USA.
@@ -39,24 +39,24 @@
 #endif
 
 #if defined(__SDCC_mcs51) || defined(__SDCC_ds390) || defined(__SDCC_ds400)
-void HEAPSPACE *calloc (size_t nmemb, size_t size)
+void HEAPSPACE *calloc(size_t nmemb, size_t size)
 #else
-void *calloc (size_t nmemb, size_t size)
+void* calloc(size_t nmemb, size_t size)
 #endif
 {
-	void HEAPSPACE *ptr;
+  void HEAPSPACE *ptr;
 
-	unsigned long msize = (unsigned long)nmemb * (unsigned long)size;
+  unsigned long msize = (unsigned long)nmemb * (unsigned long)size;
 
-	_Static_assert(sizeof(unsigned long) >= sizeof(size_t) * 2,
-		"size_t too large wrt. unsigned long for overflow check");
+  _Static_assert(sizeof(unsigned long) >= sizeof(size_t) * 2,
+                 "size_t too large wrt. unsigned long for overflow check");
 
-	if (msize > SIZE_MAX)
-		return(0);
+  if(msize > SIZE_MAX)
+    return(0);
 
-	if (ptr = malloc(msize))
-		memset(ptr, 0, msize);
+  if(ptr = malloc(msize))
+    memset(ptr, 0, msize);
 
-	return(ptr);
+  return(ptr);
 }
 

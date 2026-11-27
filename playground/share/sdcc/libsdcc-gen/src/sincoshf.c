@@ -55,46 +55,54 @@
 
 float sincoshf(float x, bool iscosh)
 {
-    float y, w, z;
-    bool sign;
+  float y, w, z;
+  bool sign;
 
-    if (x<0.0) { y=-x; sign=1; }
-          else { y=x;  sign=0; }
+  if(x<0.0)
+  {
+    y=-x;
+    sign=1;
+  }
+  else
+  {
+    y=x;
+    sign=0;
+  }
 
-    if ((y>1.0) || iscosh)
+  if((y>1.0) || iscosh)
+  {
+    if(y>YBAR)
     {
-        if(y>YBAR)
-        {
-            w=y-K1;
-            if (w>WMAX)
-            {
-                errno=ERANGE;
-                z=HUGE_VALF;
-            }
-            else
-            {
-                z=expf(w);
-                z+=K3*z;
-            }
-        }
-        else
-        {
-            z=expf(y);
-            w=1.0/z;
-            if(!iscosh) w=-w;
-            z=(z+w)*0.5;
-        }
-        if(sign) z=-z;
+      w=y-K1;
+      if(w>WMAX)
+      {
+        errno=ERANGE;
+        z=HUGE_VALF;
+      }
+      else
+      {
+        z=expf(w);
+        z+=K3*z;
+      }
     }
     else
     {
-        if (y<EPS)
-            z=x;
-        else
-        {
-            z=x*x;
-            z=x+x*z*P(z)/Q(z);
-        }
+      z=expf(y);
+      w=1.0/z;
+      if(!iscosh) w=-w;
+      z=(z+w)*0.5;
     }
-    return z;
+    if(sign) z=-z;
+  }
+  else
+  {
+    if(y<EPS)
+      z=x;
+    else
+    {
+      z=x*x;
+      z=x+x*z*P(z)/Q(z);
+    }
+  }
+  return z;
 }

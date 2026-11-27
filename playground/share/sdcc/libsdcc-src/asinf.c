@@ -35,8 +35,8 @@ float asincosf(float x, bool isacos);
 
 float asinf(float x) _FLOAT_FUNC_REENTRANT
 {
-         if (x == 1.0) return  HALF_PI;
-    else if (x ==-1.0) return -HALF_PI;
-    else if (x == 0.0) return 0.0;
-    else               return asincosf(x, false);
+  if(x == 1.0) return  HALF_PI;
+  else if(x ==-1.0) return -HALF_PI;
+  else if(x == 0.0) return 0.0;
+  else               return asincosf(x, false);
 }

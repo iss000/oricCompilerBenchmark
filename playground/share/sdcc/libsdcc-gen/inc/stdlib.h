@@ -36,12 +36,12 @@
 
 #ifndef __SIZE_T_DEFINED
 #define __SIZE_T_DEFINED
-  typedef unsigned int size_t;
+typedef unsigned int size_t;
 #endif
 
 #ifndef __WCHAR_T_DEFINED
 #define __WCHAR_T_DEFINED
-  typedef unsigned long int wchar_t;
+typedef unsigned long int wchar_t;
 #endif
 
 #ifndef NULL
@@ -53,14 +53,14 @@
 #define MB_CUR_MAX 4
 
 /* Numeric conversion functions (ISO C11 7.22.1) */
-extern float atof (const char *nptr);
-extern int atoi (const char *nptr);
-extern long int atol (const char *nptr);
+extern float atof(const char* nptr);
+extern int atoi(const char* nptr);
+extern long int atol(const char* nptr);
 #ifdef __SDCC_LONGLONG
-extern long long int atoll (const char *nptr);
+extern long long int atoll(const char* nptr);
 #endif
-extern long int strtol(const char *nptr, char **endptr, int base);
-extern unsigned long int strtoul(const char *nptr, char **endptr, int base);
+extern long int strtol(const char* nptr, char** endptr, int base);
+extern unsigned long int strtoul(const char* nptr, char** endptr, int base);
 
 /* SDCC extensions */
 extern void _uitoa(unsigned int, char*, unsigned char);
@@ -74,26 +74,26 @@ void srand(unsigned int seed);
 
 /* Memory management functions (ISO C11 7.22.3) */
 #if defined(__SDCC_mcs51) || defined(__SDCC_ds390) || defined(__SDCC_ds400)
-void __xdata *calloc (size_t nmemb, size_t size);
-void __xdata *malloc (size_t size);
-void __xdata *realloc (void *ptr, size_t size);
+void __xdata *calloc(size_t nmemb, size_t size);
+void __xdata *malloc(size_t size);
+void __xdata *realloc(void* ptr, size_t size);
 #else
-void *calloc (size_t nmemb, size_t size);
-void *malloc (size_t size);
-void *realloc (void *ptr, size_t size);
+void* calloc(size_t nmemb, size_t size);
+void* malloc(size_t size);
+void* realloc(void* ptr, size_t size);
 #endif
 #if __STDC_VERSION__ >= 201112L
-inline void *aligned_alloc(size_t alignment, size_t size)
+inline void* aligned_alloc(size_t alignment, size_t size)
 {
   (void)alignment;
   return malloc(size);
 }
 #endif
-extern void free (void * ptr);
+extern void free(void* ptr);
 
 /* Searching and sorting utilities (ISO C11 7.22.5) */
-extern void *bsearch(const void *key, const void *base, size_t nmemb, size_t size, int (*compar)(const void *, const void *) __reentrant);
-extern void qsort(void *base, size_t nmemb, size_t size, int (*compar)(const void *, const void *) __reentrant);
+extern void* bsearch(const void* key, const void* base, size_t nmemb, size_t size, int (*compar)(const void*, const void*) __reentrant);
+extern void qsort(void* base, size_t nmemb, size_t size, int (*compar)(const void*, const void*) __reentrant);
 
 /* Integer arithmetic functions (ISO C11 7.22.6) */
 #if defined(__SDCC_z80) || defined(__SDCC_z180) || defined(__SDCC_r2k) || defined(__SDCC_r3ka) || defined(__SDCC_tlcs90) || defined (__SDCC_ez80_z80)
@@ -105,15 +105,15 @@ long int labs(long int j);
 
 /* C99 Multibyte/wide character conversion functions (ISO C11 7.22.7) */
 #if __STDC_VERSION__ >= 199901L
-int mblen(const char *s, size_t n);
-int mbtowc(wchar_t *restrict pwc, const char *restrict s, size_t n);
-int wctomb(char *s, wchar_t wc);
+int mblen(const char* s, size_t n);
+int mbtowc(wchar_t* restrict pwc, const char* restrict s, size_t n);
+int wctomb(char* s, wchar_t wc);
 #endif
 
 /* C99 Multibyte/wide string conversion functions (ISO C 11 7.22.8) */
 #if __STDC_VERSION__ >= 199901L
-size_t mbstowcs(wchar_t *restrict pwcs, const char *restrict s, size_t n);
-size_t wcstombs(char *restrict s, const wchar_t *restrict pwcs, size_t n);
+size_t mbstowcs(wchar_t* restrict pwcs, const char* restrict s, size_t n);
+size_t wcstombs(char* restrict s, const wchar_t* restrict pwcs, size_t n);
 #endif
 
 /* Bounds-checking interfaces from annex K of the C11 standard. */
@@ -129,7 +129,7 @@ typedef size_t rsize_t;
 typedef int errno_t;
 #endif
 
-typedef void (*constraint_handler_t)(const char *restrict msg, void *restrict ptr, errno_t error);
+typedef void (*constraint_handler_t)(const char* restrict msg, void* restrict ptr, errno_t error);
 
 #endif
 

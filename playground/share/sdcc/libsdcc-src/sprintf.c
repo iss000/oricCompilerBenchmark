@@ -14,7 +14,7 @@
    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
    GNU General Public License for more details.
 
-   You should have received a copy of the GNU General Public License 
+   You should have received a copy of the GNU General Public License
    along with this library; see the file COPYING. If not, write to the
    Free Software Foundation, 51 Franklin Street, Fifth Floor, Boston,
    MA 02110-1301, USA.
@@ -31,31 +31,31 @@
 #include <stdio.h>
 
 static void
-put_char_to_string (char c, void* p) _REENTRANT
+put_char_to_string(char c, void* p) _REENTRANT
 {
-  char **buf = (char **)p;
+  char** buf = (char**)p;
   *(*buf)++ = c;
 }
 
 int
-vsprintf (char *buf, const char *format, va_list ap)
+vsprintf(char* buf, const char* format, va_list ap)
 {
   int i;
-  i = _print_format (put_char_to_string, &buf, format, ap);
+  i = _print_format(put_char_to_string, &buf, format, ap);
   *buf = 0;
   return i;
 }
 
 int
-sprintf (char *buf, const char *format, ...)
+sprintf(char* buf, const char* format, ...)
 {
   va_list arg;
   int i;
 
-  va_start (arg, format);
-  i = _print_format (put_char_to_string, &buf, format, arg);
+  va_start(arg, format);
+  i = _print_format(put_char_to_string, &buf, format, arg);
   *buf = 0;
-  va_end (arg);
+  va_end(arg);
 
   return i;
 }

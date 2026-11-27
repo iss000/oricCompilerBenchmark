@@ -13,7 +13,7 @@
    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
    GNU General Public License for more details.
 
-   You should have received a copy of the GNU General Public License 
+   You should have received a copy of the GNU General Public License
    along with this library; see the file COPYING. If not, write to the
    Free Software Foundation, 51 Franklin Street, Fifth Floor, Boston,
    MA 02110-1301, USA.
@@ -35,23 +35,23 @@
 // unsigned char __fs2uchar (float x)
 static void dummy(void) __naked
 {
-	__asm
-	.globl	___fs2uchar
-___fs2uchar:
-	mov	r7, #134
-	lcall	fs2ulong_begin
-	mov	dpl, a
-	ret
-	__endasm;
+  __asm
+  .globl  ___fs2uchar
+  ___fs2uchar:
+  mov r7, #134
+  lcall fs2ulong_begin
+  mov dpl, a
+  ret
+  __endasm;
 }
 
 #else
 
 /* convert float to unsigned char */
-unsigned char __fs2uchar (float f)
+unsigned char __fs2uchar(float f)
 {
   unsigned long ul=__fs2ulong(f);
-  if (ul>=UCHAR_MAX) return UCHAR_MAX;
+  if(ul>=UCHAR_MAX) return UCHAR_MAX;
   return ul;
 }
 

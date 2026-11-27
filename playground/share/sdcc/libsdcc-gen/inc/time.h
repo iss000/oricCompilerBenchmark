@@ -13,7 +13,7 @@
    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
    GNU General Public License for more details.
 
-   You should have received a copy of the GNU General Public License 
+   You should have received a copy of the GNU General Public License
    along with this library; see the file COPYING. If not, write to the
    Free Software Foundation, 51 Franklin Street, Fifth Floor, Boston,
    MA 02110-1301, USA.
@@ -74,17 +74,17 @@ struct tm
   int tm_wday;                  /* Day of week. [0-6]   */
   int tm_yday;                  /* Days in year.[0-365] */
   int tm_isdst;                 /* Daylight saving time */
-  char *tm_zone;                /* Abbreviated timezone */
+  char* tm_zone;                /* Abbreviated timezone */
 };
 #endif
 
 typedef unsigned long time_t;
 
-time_t time(time_t *t);
-struct tm *gmtime(time_t *timep);
-struct tm *localtime(time_t *timep);
+time_t time(time_t* t);
+struct tm *gmtime(time_t* timep);
+struct tm *localtime(time_t* timep);
 time_t mktime(struct tm *timeptr);
-char *asctime(struct tm *timeptr);
-char *ctime(time_t *timep);
+char* asctime(struct tm *timeptr);
+char* ctime(time_t* timep);
 
 #endif /* TIME_H */

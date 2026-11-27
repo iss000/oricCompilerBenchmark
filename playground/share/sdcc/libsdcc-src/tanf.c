@@ -35,5 +35,5 @@ float tancotf(float x, bool iscotan);
 
 float tanf(float x) _FLOAT_FUNC_REENTRANT
 {
-    return tancotf(x, 0);
+  return tancotf(x, 0);
 }

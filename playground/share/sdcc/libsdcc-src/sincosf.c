@@ -49,49 +49,55 @@
 
 float sincosf(float x, bool iscos)
 {
-    float y, f, r, g, XN;
-    int N;
-    bool sign;
+  float y, f, r, g, XN;
+  int N;
+  bool sign;
 
-    if(iscos)
+  if(iscos)
+  {
+    y=fabsf(x)+HALF_PI;
+    sign=0;
+  }
+  else
+  {
+    if(x<0.0)
     {
-        y=fabsf(x)+HALF_PI;
-        sign=0;
+      y=-x;
+      sign=1;
     }
     else
     {
-        if(x<0.0)
-            { y=-x; sign=1; }
-        else
-            { y=x; sign=0; }
+      y=x;
+      sign=0;
     }
+  }
 
-    if(y>YMAX)
-    {
-        errno=ERANGE;
-        return 0.0;
-    }
+  if(y>YMAX)
+  {
+    errno=ERANGE;
+    return 0.0;
+  }
 
-    /*Round y/PI to the nearest integer*/
-    N=((y*iPI)+0.5); /*y is positive*/
+  /*Round y/PI to the nearest integer*/
+  N=((y*iPI)+0.5); /*y is positive*/
 
-    /*If N is odd change sign*/
-    if(N&1) sign=!sign;
+  /*If N is odd change sign*/
+  if(N&1) sign=!sign;
 
-    XN=N;
-    /*Cosine required? (is done here to keep accuracy)*/
-    if(iscos) XN-=0.5;
+  XN=N;
+  /*Cosine required? (is done here to keep accuracy)*/
+  if(iscos) XN-=0.5;
 
-    y=fabsf(x);
-    r=(int)y;
-    g=y-r;
-    f=((r-XN*C1)+g)-XN*C2;
+  y=fabsf(x);
+  r=(int)y;
+  g=y-r;
+  f=((r-XN*C1)+g)-XN*C2;
 
-    g=f*f;
-    if(g>EPS2) //Used to be if(fabsf(f)>EPS)
-    {
-        r=(((r4*g+r3)*g+r2)*g+r1)*g;
-        f+=f*r;
-    }
-    return (sign?-f:f);
+  g=f*f;
+  if(g>EPS2) //Used to be if(fabsf(f)>EPS)
+  {
+    r=(((r4*g+r3)*g+r2)*g+r1)*g;
+    f+=f*r;
+  }
+  return (sign?-f:f);
 }

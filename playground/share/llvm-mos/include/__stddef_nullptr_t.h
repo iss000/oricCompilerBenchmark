@@ -17,7 +17,8 @@
 
 #ifdef __cplusplus
 #if defined(_MSC_EXTENSIONS) && defined(_NATIVE_NULLPTR_SUPPORTED)
-namespace std {
+namespace std
+{
 typedef decltype(nullptr) nullptr_t;
 }
 using ::std::nullptr_t;

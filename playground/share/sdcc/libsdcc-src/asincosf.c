@@ -46,52 +46,52 @@
 
 float asincosf(float x, bool isacos)
 {
-    float y, g, r;
-    unsigned char i;
-    bool quartPI = isacos;
+  float y, g, r;
+  unsigned char i;
+  bool quartPI = isacos;
 
-    static const float a[2] = { 0.0, QUART_PI };
-    static const float b[2] = { HALF_PI, QUART_PI };
+  static const float a[2] = { 0.0, QUART_PI };
+  static const float b[2] = { HALF_PI, QUART_PI };
 
-    y = fabsf(x);
-    if (y < EPS)
+  y = fabsf(x);
+  if(y < EPS)
+  {
+    r = y;
+  }
+  else
+  {
+    if(y > 0.5)
     {
-        r = y;
+      quartPI = !isacos;
+      if(y > 1.0)
+      {
+        errno = EDOM;
+        return 0.0;
+      }
+      g = (0.5 - y) + 0.5;
+      g = ldexpf(g, -1);
+      y = sqrtf(g);
+      y = -(y + y);
     }
     else
     {
-        if (y > 0.5)
-        {
-            quartPI = !isacos;
-            if (y > 1.0)
-            {
-                errno = EDOM;
-                return 0.0;
-            }
-            g = (0.5 - y) + 0.5;
-            g = ldexpf(g, -1);
-            y = sqrtf(g);
-            y = -(y + y);
-        }
-        else
-        {
-            g = y * y;
-        }
-        r = y + y * ((P(g) * g) / Q(g));
+      g = y * y;
     }
-    i = quartPI;
-    if (isacos)
-    {
-        if (x < 0.0)
-            r = (b[i] + r) + b[i];
-        else
-            r = (a[i] - r) + a[i];
-    }
+    r = y + y * ((P(g) * g) / Q(g));
+  }
+  i = quartPI;
+  if(isacos)
+  {
+    if(x < 0.0)
+      r = (b[i] + r) + b[i];
     else
-    {
-        r = (a[i] + r) + a[i];
-        if (x < 0.0)
-            r = -r;
-    }
-    return r;
+      r = (a[i] - r) + a[i];
+  }
+  else
+  {
+    r = (a[i] + r) + a[i];
+    if(x < 0.0)
+      r = -r;
+  }
+  return r;
 }

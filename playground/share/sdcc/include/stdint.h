@@ -14,7 +14,7 @@
    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
    GNU General Public License for more details.
 
-   You should have received a copy of the GNU General Public License 
+   You should have received a copy of the GNU General Public License
    along with this library; see the file COPYING. If not, write to the
    Free Software Foundation, 51 Franklin Street, Fifth Floor, Boston,
    MA 02110-1301, USA.
@@ -93,11 +93,11 @@ typedef unsigned long long int  uint_fast64_t;
 
 /* Types for `void *' pointers.  */
 #if defined (__SDCC_mcs51) || defined (__SDCC_ds390)
-  typedef long int              intptr_t;
-  typedef unsigned long int     uintptr_t;
+typedef long int              intptr_t;
+typedef unsigned long int     uintptr_t;
 #else
-  typedef int                   intptr_t;
-  typedef unsigned int          uintptr_t;
+typedef int                   intptr_t;
+typedef unsigned int          uintptr_t;
 #endif
 
 

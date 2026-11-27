@@ -13,7 +13,7 @@
    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
    GNU General Public License for more details.
 
-   You should have received a copy of the GNU General Public License 
+   You should have received a copy of the GNU General Public License
    along with this library; see the file COPYING. If not, write to the
    Free Software Foundation, 51 Franklin Street, Fifth Floor, Boston,
    MA 02110-1301, USA.
@@ -36,22 +36,22 @@
 // float long __ulong2fs (float x)
 static void dummy(void) __naked
 {
-	__asm
-	.globl	___ulong2fs
-___ulong2fs:
-	mov	r4, a
-	mov	r3, b
-	mov	r2, dph
-	mov	r1, dpl
-	mov	a, #158
-	.globl	ulong2fs_doit
-ulong2fs_doit:
-	clr	sign_a
-long2fs_doit:
-	mov	exp_a, a
-	lcall	fs_normalize_a
-	ljmp	fs_round_and_return
-	__endasm;
+  __asm
+  .globl  ___ulong2fs
+  ___ulong2fs:
+  mov r4, a
+  mov r3, b
+  mov r2, dph
+  mov r1, dpl
+  mov a, #158
+  .globl  ulong2fs_doit
+  ulong2fs_doit:
+  clr sign_a
+  long2fs_doit:
+  mov exp_a, a
+  lcall fs_normalize_a
+  ljmp  fs_round_and_return
+  __endasm;
 }
 
 #else
@@ -75,39 +75,39 @@ long2fs_doit:
 /* (c)2000/2001: hacked a little by johan.knol@iduna.nl for sdcc */
 
 union float_long
-  {
-    float f;
-    long l;
-  };
+{
+  float f;
+  long l;
+};
 
-float __ulong2fs (unsigned long a )
+float __ulong2fs(unsigned long a)
 {
   unsigned char exp = 24 + EXCESS;
   volatile union float_long fl;
 
-  if (!a)
-    {
-      return 0.0;
-    }
+  if(!a)
+  {
+    return 0.0;
+  }
 
-  while (a < HIDDEN)
-    {
-      a <<= 1;
-      exp--;
-    }
+  while(a < HIDDEN)
+  {
+    a <<= 1;
+    exp--;
+  }
 
-  while (a & NORM) 
-    {
-      // we lose accuracy here
-      if (a & 1)
-        a += 2;
-      a >>= 1;
-      exp++;
-    }
-  
+  while(a & NORM)
+  {
+    // we lose accuracy here
+    if(a & 1)
+      a += 2;
+    a >>= 1;
+    exp++;
+  }
+
   a &= ~HIDDEN ;
   /* pack up and go home */
-  fl.l = PACK(0,(unsigned long)exp, a);
+  fl.l = PACK(0, (unsigned long)exp, a);
 
   return (fl.f);
 }

@@ -12,27 +12,31 @@ unsigned int* SQUARES;
 
 // Initialize squares table
 // Uses iterative formula (x+1)^2 = x^2 + 2*x + 1
-void init_squares() {
-    SQUARES = malloc(NUM_SQUARES*sizeof(unsigned int));
-    unsigned int* squares = SQUARES;
-    unsigned int sqr = 0;
-    for(char i=0;i<NUM_SQUARES;i++) {
-        *squares++ = sqr;
-        sqr += i*2+1;
-    }
+void init_squares()
+{
+  SQUARES = malloc(NUM_SQUARES*sizeof(unsigned int));
+  unsigned int* squares = SQUARES;
+  unsigned int sqr = 0;
+  for(char i=0; i<NUM_SQUARES; i++)
+  {
+    *squares++ = sqr;
+    sqr += i*2+1;
+  }
 }
 
 // Find the square of a char value
 // Uses a table of squares that must be initialized by calling init_squares()
-unsigned int sqr(char val) {
-    return SQUARES[val];
+unsigned int sqr(char val)
+{
+  return SQUARES[val];
 }
 
 // Find the (integer) square root of a unsigned int value
 // If the square is not an integer then it returns the largest integer N where N*N <= val
 // Uses a table of squares that must be initialized by calling init_squares()
-char sqrt(unsigned int val) {
-    unsigned int* found = bsearch16u(val, SQUARES, NUM_SQUARES);
-    char sq = (char)(found-SQUARES);
-    return sq;
+char sqrt(unsigned int val)
+{
+  unsigned int* found = bsearch16u(val, SQUARES, NUM_SQUARES);
+  char sq = (char)(found-SQUARES);
+  return sq;
 }

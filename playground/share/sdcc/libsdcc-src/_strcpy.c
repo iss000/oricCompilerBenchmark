@@ -31,21 +31,21 @@
 
 #if !_SDCC_PORT_PROVIDES_STRCPY
 
-char * strcpy ( char * d, const char * s )
+char* strcpy(char* d, const char* s)
 {
 #if _SDCC_Z80_STYLE_LIB_OPT
-    register char * to = d;
-    register const char * from = s;
+  register char* to = d;
+  register const char* from = s;
 
-    while (*to++ = *from++) ;
+  while(*to++ = *from++) ;
 
-    return d;
+  return d;
 #else
-    register char * d1 = d;
+  register char* d1 = d;
 
-    while (*d1++ = *s++) ;
+  while(*d1++ = *s++) ;
 
-    return d;
+  return d;
 #endif
 }
 

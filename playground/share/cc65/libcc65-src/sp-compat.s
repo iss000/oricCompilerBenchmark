@@ -11,9 +11,9 @@
 .ifp45GS02
 .else
 
-.include        "zeropage.inc"
-.export         sp := c_sp
-.assert         0, ldwarning, "Symbol 'sp' is deprecated - please use 'c_sp' instead"
+.include      "zeropage.inc"
+.export       sp    := c_sp
+.assert       0,    ldwarning, "Symbol 'sp' is deprecated - please use 'c_sp' instead"
 
 .endif
 .endif

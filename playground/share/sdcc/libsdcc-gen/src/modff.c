@@ -30,8 +30,8 @@
 
 #include <math.h>
 
-float modff(float x, float * y)
+float modff(float x, float* y)
 {
-    *y=(long)x;
-    return (x-*y);
+  *y=(long)x;
+  return (x-*y);
 }

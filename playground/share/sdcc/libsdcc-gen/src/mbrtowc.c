@@ -13,7 +13,7 @@
    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
    GNU General Public License for more details.
 
-   You should have received a copy of the GNU General Public License 
+   You should have received a copy of the GNU General Public License
    along with this library; see the file COPYING. If not, write to the
    Free Software Foundation, 51 Franklin Street, Fifth Floor, Boston,
    MA 02110-1301, USA.
@@ -29,75 +29,75 @@
 #include <wchar.h>
 #include <errno.h>
 
-size_t mbrtowc(wchar_t *restrict pwc, const char *restrict s, size_t n, mbstate_t *restrict ps)
+size_t mbrtowc(wchar_t* restrict pwc, const char* restrict s, size_t n, mbstate_t* restrict ps)
 {
-	unsigned char first_byte;
-	unsigned char seqlen;
-	char mbseq[4];
-	wchar_t codepoint;
-	unsigned char i, j;
-	static mbstate_t sps;
+  unsigned char first_byte;
+  unsigned char seqlen;
+  char mbseq[4];
+  wchar_t codepoint;
+  unsigned char i, j;
+  static mbstate_t sps;
 
-	if(!s)
-		return(mbrtowc(0, "", 1, ps));
-	if(!n)
-		goto eilseq;
-	if(!ps)
-	{
-		ps = &sps;
-	}
+  if(!s)
+    return(mbrtowc(0, "", 1, ps));
+  if(!n)
+    goto eilseq;
+  if(!ps)
+  {
+    ps = &sps;
+  }
 
-	for(i = 0; ps->c[i] && i < 3; i++)
-		mbseq[i] = ps->c[i];
+  for(i = 0; ps->c[i] && i < 3; i++)
+    mbseq[i] = ps->c[i];
 
-	seqlen = 1;
-	first_byte = ps->c[0] ? ps->c[0] : *s;
+  seqlen = 1;
+  first_byte = ps->c[0] ? ps->c[0] : *s;
 
-	if(first_byte & 0x80)
-	{
-		while (first_byte & (0x80 >> seqlen))
-			seqlen++;
-		first_byte &= (0xff >> (seqlen + 1));
-	}
+  if(first_byte & 0x80)
+  {
+    while(first_byte & (0x80 >> seqlen))
+      seqlen++;
+    first_byte &= (0xff >> (seqlen + 1));
+  }
 
-	if(seqlen > 4)
-		goto eilseq;
+  if(seqlen > 4)
+    goto eilseq;
 
-	if(i + n < seqlen) // Incomplete multibyte character
-	{
-		for(;n-- ; i++)
-			ps->c[i] = *s++;
-		return(-2);
-	}
+  if(i + n < seqlen) // Incomplete multibyte character
+  {
+    for(; n-- ; i++)
+      ps->c[i] = *s++;
+    return(-2);
+  }
 
-	for(j = 0; j < i; j++)
-		ps->c[j] = 0;
+  for(j = 0; j < i; j++)
+    ps->c[j] = 0;
 
-	for(n = 1, i = i ? i : 1; i < seqlen; i++, n++)
-	{
-		mbseq[i] = *s++;
-		if((mbseq[i] & 0xc0) != 0x80)
-			goto eilseq;
-	}
+  for(n = 1, i = i ? i : 1; i < seqlen; i++, n++)
+  {
+    mbseq[i] = *s++;
+    if((mbseq[i] & 0xc0) != 0x80)
+      goto eilseq;
+  }
 
-	codepoint = first_byte;
+  codepoint = first_byte;
 
-	for(s = mbseq + 1, seqlen--; seqlen; seqlen--)
-	{
-		codepoint <<= 6;
-		codepoint |= (*s & 0x3f);
-		s++;
-	}
+  for(s = mbseq + 1, seqlen--; seqlen; seqlen--)
+  {
+    codepoint <<= 6;
+    codepoint |= (*s & 0x3f);
+    s++;
+  }
 
-	if(codepoint >= 0xd800 && codepoint <= 0xdfff) // UTF-16 surrogate.
-		return(-1);
+  if(codepoint >= 0xd800 && codepoint <= 0xdfff) // UTF-16 surrogate.
+    return(-1);
 
-	if(pwc)
-		*pwc = codepoint;
-	return(n);
+  if(pwc)
+    *pwc = codepoint;
+  return(n);
 
 eilseq:
-	errno = EILSEQ;
-	return(-1);
+  errno = EILSEQ;
+  return(-1);
 }
 

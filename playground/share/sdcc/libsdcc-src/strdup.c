@@ -30,11 +30,11 @@
 
 #include <stdlib.h>
 
-char *strdup (const char *s)
+char* strdup(const char* s)
 {
-	char *r = malloc(strlen(s) + 1);
-	if (r)
-		strcpy(r, s);
-	return (r);
+  char* r = malloc(strlen(s) + 1);
+  if(r)
+    strcpy(r, s);
+  return (r);
 }
 

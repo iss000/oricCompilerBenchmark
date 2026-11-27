@@ -88,7 +88,7 @@ int main(void)
   poke(0x0307,0xff);
   poke(0x0306,0xff);
 
-  for(i=0;i<sizeof(board)/*/sizeof(board[0])*/; ++i)
+  for(i=0; i<sizeof(board)/*/sizeof(board[0])*/; ++i)
     poke(0xbb80+i, board[i]);
 
   running = 1;
@@ -114,13 +114,19 @@ int main(void)
   return 0;
 }
 
-static unsigned char hex[] = "FEDCBA9876543210";
+static unsigned char hex[] = "0123456789ABCDEF";
 void printTimer(void)
 {
+  unsigned int val;
   unsigned char valhi, vallo;
 
   vallo = peek(0x0304);
   valhi = peek(0x0305);
+
+  val = (valhi<<8)|vallo;
+  val = 0xffff - val;
+  vallo = (val&0x7f);
+  valhi = (val>>8)&0x7f;
 
   poke(0xbba7-0, hex[vallo&0x0f]);
   vallo >>= 4;

@@ -39,19 +39,19 @@ static uint32_t s = 0x80000001;
 
 int rand(void)
 {
-	register unsigned long t = s;
+  register unsigned long t = s;
 
-	t ^= t >> 10;
-	t ^= t << 9;
-	t ^= t >> 25;
+  t ^= t >> 10;
+  t ^= t << 9;
+  t ^= t >> 25;
 
-	s = t;
+  s = t;
 
-	return(t & RAND_MAX);
+  return(t & RAND_MAX);
 }
 
 void srand(unsigned int seed)
 {
-    s = seed | 0x80000000; /* s shall not become 0 */
+  s = seed | 0x80000000; /* s shall not become 0 */
 }
 

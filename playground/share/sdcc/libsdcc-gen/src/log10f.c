@@ -33,5 +33,5 @@
 
 float log10f(float x) _FLOAT_FUNC_REENTRANT
 {
-    return logf(x)*0.4342944819;
+  return logf(x)*0.4342944819;
 }

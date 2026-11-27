@@ -13,7 +13,7 @@
    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
    GNU General Public License for more details.
 
-   You should have received a copy of the GNU General Public License 
+   You should have received a copy of the GNU General Public License
    along with this library; see the file COPYING. If not, write to the
    Free Software Foundation, 51 Franklin Street, Fifth Floor, Boston,
    MA 02110-1301, USA.
@@ -36,18 +36,18 @@
 // char __fsneq (float a, float b)
 static void dummy(void) __naked
 {
-	__asm
-	.globl	___fsneq
-___fsneq:
-	mov	r7, a
-	mov	r0, sp
-	dec	r0
-	dec	r0
-	lcall	fs_check_negative_zeros
-	lcall	fs_compare_uint32
-	mov	dpl, r1
-	ret
-	__endasm;
+  __asm
+  .globl  ___fsneq
+  ___fsneq:
+  mov r7, a
+  mov r0, sp
+  dec r0
+  dec r0
+  lcall fs_check_negative_zeros
+  lcall fs_compare_uint32
+  mov dpl, r1
+  ret
+  __endasm;
 }
 
 #else
@@ -71,22 +71,22 @@ ___fsneq:
 /* (c)2000/2001: hacked a little by johan.knol@iduna.nl for sdcc */
 
 union float_long
-  {
-    float f;
-    long l;
-  };
+{
+  float f;
+  long l;
+};
 
 /* compare two floats */
-char __fsneq (float a1, float a2)
+char __fsneq(float a1, float a2)
 {
   volatile union float_long fl1, fl2;
 
   fl1.f = a1;
   fl2.f = a2;
 
-  if (fl1.l == fl2.l)
+  if(fl1.l == fl2.l)
     return (0);
-  if (((fl1.l | fl2.l) & 0x7FFFFFFF) == 0)
+  if(((fl1.l | fl2.l) & 0x7FFFFFFF) == 0)
     return (0);
   return (1);
 }

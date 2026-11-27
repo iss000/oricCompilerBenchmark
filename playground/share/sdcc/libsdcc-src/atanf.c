@@ -47,39 +47,39 @@
 #define K3  1.7320508076 /* sqrt(3)   */
 
 #ifdef __SDCC_mcs51
-   #define myconst __code
+#define myconst __code
 #else
-   #define myconst const
+#define myconst const
 #endif
 
 float atanf(float x) _FLOAT_FUNC_REENTRANT
 {
-    float f, r, g;
-    int n=0;
-	static myconst float a[]={  0.0, 0.5235987756, 1.5707963268, 1.0471975512 };
+  float f, r, g;
+  int n=0;
+  static myconst float a[]={  0.0, 0.5235987756, 1.5707963268, 1.0471975512 };
 
-    f=fabsf(x);
-    if(f>1.0)
-    {
-        f=1.0/f;
-        n=2;
-    }
-    if(f>K1)
-    {
-        f=((K2*f-1.0)+f)/(K3+f);
-        // What it is actually wanted is this more accurate formula,
-        // but SDCC optimizes it and then it does not work:
-        // f=(((K2*f-0.5)-0.5)+f)/(K3+f);
-        n++;
-    }
-    if(fabsf(f)<EPS) r=f;
-    else
-    {
-        g=f*f;
-        r=f+P(g,f)/Q(g);
-    }
-    if(n>1) r=-r;
-    r+=a[n];
-    if(x<0.0) r=-r;
-    return r;
+  f=fabsf(x);
+  if(f>1.0)
+  {
+    f=1.0/f;
+    n=2;
+  }
+  if(f>K1)
+  {
+    f=((K2*f-1.0)+f)/(K3+f);
+    // What it is actually wanted is this more accurate formula,
+    // but SDCC optimizes it and then it does not work:
+    // f=(((K2*f-0.5)-0.5)+f)/(K3+f);
+    n++;
+  }
+  if(fabsf(f)<EPS) r=f;
+  else
+  {
+    g=f*f;
+    r=f+P(g,f)/Q(g);
+  }
+  if(n>1) r=-r;
+  r+=a[n];
+  if(x<0.0) r=-r;
+  return r;
 }

@@ -52,44 +52,44 @@
 
 float tancotf(float x, bool iscotan)
 {
-    float f, g, xn, xnum, xden;
-    int n;
+  float f, g, xn, xnum, xden;
+  int n;
 
-    if (fabsf(x) > YMAX)
-    {
-        errno = ERANGE;
-        return 0.0;
-    }
+  if(fabsf(x) > YMAX)
+  {
+    errno = ERANGE;
+    return 0.0;
+  }
 
-    /*Round x*2*PI to the nearest integer*/
-    n=(x*TWO_O_PI+(x>0.0?0.5:-0.5)); /*works for +-x*/
-    xn=n;
+  /*Round x*2*PI to the nearest integer*/
+  n=(x*TWO_O_PI+(x>0.0?0.5:-0.5)); /*works for +-x*/
+  xn=n;
 
-    xnum=(int)x;
-    xden=x-xnum;
-    f=((xnum-xn*C1)+xden)-xn*C2;
+  xnum=(int)x;
+  xden=x-xnum;
+  f=((xnum-xn*C1)+xden)-xn*C2;
 
-    if (fabsf(f) < EPS)
-    {
-        xnum = f;
-        xden = 1.0;
-    }
-    else
-    {
-        g = f*f;
-        xnum = P(f,g);
-        xden = Q(g);
-    }
+  if(fabsf(f) < EPS)
+  {
+    xnum = f;
+    xden = 1.0;
+  }
+  else
+  {
+    g = f*f;
+    xnum = P(f,g);
+    xden = Q(g);
+  }
 
-    if(n&1)
+  if(n&1)
     //xn is odd
-    {
-        if(iscotan) return (-xnum/xden);
-               else return (-xden/xnum);
-    }
-    else
-    {
-        if(iscotan) return (xden/xnum);
-               else return (xnum/xden);
-    }
+  {
+    if(iscotan) return (-xnum/xden);
+    else return (-xden/xnum);
+  }
+  else
+  {
+    if(iscotan) return (xden/xnum);
+    else return (xnum/xden);
+  }
 }

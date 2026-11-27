@@ -14,7 +14,7 @@
    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
    GNU General Public License for more details.
 
-   You should have received a copy of the GNU General Public License 
+   You should have received a copy of the GNU General Public License
    along with this library; see the file COPYING. If not, write to the
    Free Software Foundation, 51 Franklin Street, Fifth Floor, Boston,
    MA 02110-1301, USA.
@@ -28,7 +28,7 @@
 -------------------------------------------------------------------------*/
 
 /*KA******************************************************************
-* PROJECT: PL-One/8052 
+* PROJECT: PL-One/8052
 **********************************************************************
 * FILE: ser.c
 **********************************************************************
@@ -83,7 +83,7 @@ ser_init(void)
   ser_txIndexOut = 0;
   ser_rxIndexIn  = 0;
   ser_rxIndexOut = 0;
-  
+
   T2CON = 0x30;
 
   /* Baudrate = 19200, oscillator frq. of my processor is 21.4772 MHz */
@@ -92,17 +92,19 @@ ser_init(void)
 
   /* enable counter */
   T2CON = 0x34;
-  
+
   SCON = 0x50;
 
-  if (TI) {
+  if(TI)
+  {
     TI = 0;
   }
-  if (RI) {
+  if(RI)
+  {
     RI = 0;
   }
-  
-  ES=1;  
+
+  ES=1;
 }
 
 void
@@ -110,17 +112,21 @@ ser_interrupt_handler(void) __interrupt 4 __using 1
 {
   ES=0;
 
-  if (RI) {
+  if(RI)
+  {
     RI = 0;
     ser_rxBuffer[ser_rxIndexIn++] = SBUF;
   }
 
-  if (TI) {
+  if(TI)
+  {
     TI = 0;
-    if (ser_txIndexIn == ser_txIndexOut) {
+    if(ser_txIndexIn == ser_txIndexOut)
+    {
       ser_txBusy = 0;
     }
-    else {
+    else
+    {
       SBUF = ser_txBuffer[ser_txIndexOut++];
     }
   }
@@ -128,15 +134,17 @@ ser_interrupt_handler(void) __interrupt 4 __using 1
   ES=1;
 }
 
-void 
+void
 ser_putc(unsigned char c)
 {
   ES=0;
 
-  if (ser_txBusy) {
+  if(ser_txBusy)
+  {
     ser_txBuffer[ser_txIndexIn++] = c;
   }
-  else {
+  else
+  {
     ser_txBusy = 1;
     SBUF = c;
   }
@@ -150,10 +158,12 @@ ser_getc(void)
   char tmp;
 
 #ifdef NON_BLOCKING
-  if (ser_rxIndexIn != ser_rxIndexOut) {
+  if(ser_rxIndexIn != ser_rxIndexOut)
+  {
     tmp = ser_rxBuffer[ser_rxIndexOut++];
   }
-  else {
+  else
+  {
     tmp = 0;
   }
 #endif
@@ -162,9 +172,10 @@ ser_getc(void)
 }
 
 void
-ser_printString(char *String)
+ser_printString(char* String)
 {
-  while (*String) {
+  while(*String)
+  {
     ser_putc(*String++);
   }
 }
@@ -174,7 +185,8 @@ ser_charAvail(void)
 {
   char ret = 0;
 
-  if (ser_rxIndexIn != ser_rxIndexOut) {
+  if(ser_rxIndexIn != ser_rxIndexOut)
+  {
     ret = 1;
   }
 

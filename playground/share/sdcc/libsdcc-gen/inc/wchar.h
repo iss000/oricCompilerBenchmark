@@ -13,7 +13,7 @@
    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
    GNU General Public License for more details.
 
-   You should have received a copy of the GNU General Public License 
+   You should have received a copy of the GNU General Public License
    along with this library; see the file COPYING. If not, write to the
    Free Software Foundation, 51 Franklin Street, Fifth Floor, Boston,
    MA 02110-1301, USA.
@@ -31,46 +31,49 @@
 
 #ifndef __WCHAR_T_DEFINED
 #define __WCHAR_T_DEFINED
-  typedef unsigned long int wchar_t;
+typedef unsigned long int wchar_t;
 #endif
 
 #ifndef __SIZE_T_DEFINED
 #define __SIZE_T_DEFINED
-  typedef unsigned int size_t;
+typedef unsigned int size_t;
 #endif
 
 #ifndef __MBSTATE_T_DEFINED
 #define __MBSTATE_T_DEFINED
-  typedef struct {unsigned char c[3];} mbstate_t;
+typedef struct
+{
+  unsigned char c[3];
+} mbstate_t;
 #endif
 
 #ifndef __WINT_T_DEFINED
 #define __WINT_T_DEFINED
-  typedef unsigned long int wint_t;
+typedef unsigned long int wint_t;
 #endif
 
 struct tm;
 
 #ifndef WEOF
-  #define WEOF 0xfffffffful
+#define WEOF 0xfffffffful
 #endif
 
 /* C99 Wide string comparison functions (ISO C11 7.29.4.4) */
-int wcscmp(const wchar_t *s1, const wchar_t *s2);
+int wcscmp(const wchar_t* s1, const wchar_t* s2);
 
 /* C99 Miscellaneous functions (ISO C11 7.29.4.6) */
-size_t wcslen(const wchar_t *s);
+size_t wcslen(const wchar_t* s);
 
 /* C99 Single-byte/wide character conversion functions (ISO C 11 7.29.6.1) */
 wint_t btowc(int c);
 int wctob(wint_t c);
 
 /* C99 Conversion state functions (ISO C 11 7.29.6.2) */
-int mbsinit(const mbstate_t *ps);
+int mbsinit(const mbstate_t* ps);
 
 /* C99 Restartable multibyte/wide character conversion functions (ISO C 11 7.29.6.3) */
-size_t mbrlen(const char *restrict s, size_t n, mbstate_t *restrict ps);
-size_t mbrtowc(wchar_t *restrict pwc, const char *restrict s, size_t n, mbstate_t *restrict ps);
-size_t wcrtomb(char *restrict s, wchar_t wc, mbstate_t *restrict ps);
+size_t mbrlen(const char* restrict s, size_t n, mbstate_t* restrict ps);
+size_t mbrtowc(wchar_t* restrict pwc, const char* restrict s, size_t n, mbstate_t* restrict ps);
+size_t wcrtomb(char* restrict s, wchar_t wc, mbstate_t* restrict ps);
 
 #endif /* __SDCC_WCHAR_H */

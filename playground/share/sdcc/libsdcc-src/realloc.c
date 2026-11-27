@@ -13,7 +13,7 @@
    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
    GNU General Public License for more details.
 
-   You should have received a copy of the GNU General Public License 
+   You should have received a copy of the GNU General Public License
    along with this library; see the file COPYING. If not, write to the
    Free Software Foundation, 51 Franklin Street, Fifth Floor, Boston,
    MA 02110-1301, USA.
@@ -42,94 +42,94 @@ typedef struct header HEAPSPACE header_t;
 
 struct header
 {
-	header_t *next;
-	header_t *next_free;
+  header_t* next;
+  header_t* next_free;
 };
 
-extern header_t *HEAPSPACE __sdcc_heap_free;
+extern header_t* HEAPSPACE __sdcc_heap_free;
 
 void __sdcc_heap_init(void);
 
 #if defined(__SDCC_mcs51) || defined(__SDCC_ds390) || defined(__SDCC_ds400)
-void HEAPSPACE *realloc(void *ptr, size_t size)
+void HEAPSPACE *realloc(void* ptr, size_t size)
 #else
-void *realloc(void *ptr, size_t size)
+void* realloc(void* ptr, size_t size)
 #endif
 {
-	void HEAPSPACE *ret;
-	header_t *h, *next_free, *prev_free;
-	header_t *HEAPSPACE *f, *HEAPSPACE *pf;
-	size_t blocksize, oldblocksize, maxblocksize;
+  void HEAPSPACE *ret;
+  header_t* h, *next_free, *prev_free;
+  header_t* HEAPSPACE *f, *HEAPSPACE *pf;
+  size_t blocksize, oldblocksize, maxblocksize;
 
 #if defined(__SDCC_mcs51) || defined(__SDCC_ds390) || defined(__SDCC_ds400) || defined(__SDCC_hc08) || defined(__SDCC_s08) || defined(__SDCC_m6502) || defined(__SDCC_m65c02)
-	if(!__sdcc_heap_free)
-		__sdcc_heap_init();
+  if(!__sdcc_heap_free)
+    __sdcc_heap_init();
 #endif
 
-	if(!ptr)
-		return(malloc(size));
+  if(!ptr)
+    return(malloc(size));
 
-	if(!size)
-	{
-		free(ptr);
-		return(0);
-	}
+  if(!size)
+  {
+    free(ptr);
+    return(0);
+  }
 
-	prev_free = 0, pf = 0;
-	for(h = __sdcc_heap_free, f = &__sdcc_heap_free; h && h < ptr; prev_free = h, pf = f, f = &(h->next_free), h = h->next_free); // Find adjacent blocks in free list
-	next_free = h;
+  prev_free = 0, pf = 0;
+  for(h = __sdcc_heap_free, f = &__sdcc_heap_free; h && h < ptr; prev_free = h, pf = f, f = &(h->next_free), h = h->next_free); // Find adjacent blocks in free list
+  next_free = h;
 
-	if(!size || size + offsetof(struct header, next_free) < size)
-		return(0);
-	blocksize = size + offsetof(struct header, next_free);
-	if(blocksize < sizeof(struct header)) // Requiring a minimum size makes it easier to implement free(), and avoid memory leaks.
-		blocksize = sizeof(struct header);
+  if(!size || size + offsetof(struct header, next_free) < size)
+    return(0);
+  blocksize = size + offsetof(struct header, next_free);
+  if(blocksize < sizeof(struct header)) // Requiring a minimum size makes it easier to implement free(), and avoid memory leaks.
+    blocksize = sizeof(struct header);
 
-	h = (void HEAPSPACE *)((char HEAPSPACE *)(ptr) - offsetof(struct header, next_free));
-	oldblocksize = (char HEAPSPACE *)(h->next) - (char HEAPSPACE *)h;
+  h = (void HEAPSPACE *)((char HEAPSPACE *)(ptr) - offsetof(struct header, next_free));
+  oldblocksize = (char HEAPSPACE *)(h->next) - (char HEAPSPACE *)h;
 
-	maxblocksize = oldblocksize;
-	if(prev_free && prev_free->next == h) // Can merge with previous block
-		maxblocksize += (char HEAPSPACE *)h - (char HEAPSPACE *)prev_free;
-	if(next_free == h->next) // Can merge with next block
-		maxblocksize += (char HEAPSPACE *)(next_free->next) - (char HEAPSPACE *)next_free;
+  maxblocksize = oldblocksize;
+  if(prev_free && prev_free->next == h) // Can merge with previous block
+    maxblocksize += (char HEAPSPACE *)h - (char HEAPSPACE *)prev_free;
+  if(next_free == h->next) // Can merge with next block
+    maxblocksize += (char HEAPSPACE *)(next_free->next) - (char HEAPSPACE *)next_free;
 
-	if(blocksize <= maxblocksize) // Can resize in place.
-	{
-		if(prev_free && prev_free->next == h) // Always move into previous block to defragment
-		{
-			memmove(prev_free, h, blocksize <= oldblocksize ? blocksize : oldblocksize);
-			h = prev_free;
-			*pf = next_free;
-			f = pf;
-		}
+  if(blocksize <= maxblocksize) // Can resize in place.
+  {
+    if(prev_free && prev_free->next == h) // Always move into previous block to defragment
+    {
+      memmove(prev_free, h, blocksize <= oldblocksize ? blocksize : oldblocksize);
+      h = prev_free;
+      *pf = next_free;
+      f = pf;
+    }
 
-		if(next_free && next_free == h->next) // Merge with following block
-		{
-			h->next = next_free->next;
-			*f = next_free->next_free;
-		}
+    if(next_free && next_free == h->next) // Merge with following block
+    {
+      h->next = next_free->next;
+      *f = next_free->next_free;
+    }
 
-		if(maxblocksize >= blocksize + sizeof(struct header)) // Create new block from free space
-		{
-			header_t *const newheader = (header_t *const)((char HEAPSPACE *)h + blocksize);
-			newheader->next = h->next;
-			newheader->next_free = *f;
-			*f = newheader;
-			h->next = newheader;
-		}
+    if(maxblocksize >= blocksize + sizeof(struct header)) // Create new block from free space
+    {
+      header_t* const newheader = (header_t* const)((char HEAPSPACE *)h + blocksize);
+      newheader->next = h->next;
+      newheader->next_free = *f;
+      *f = newheader;
+      h->next = newheader;
+    }
 
-		return(&(h->next_free));
-	}
+    return(&(h->next_free));
+  }
 
-	if(ret = malloc(size))
-	{
-		size_t oldsize = oldblocksize - offsetof(struct header, next_free);
-		memcpy(ret, ptr, size <= oldsize ? size : oldsize);
-		free(ptr);
-		return(ret);
-	}
+  if(ret = malloc(size))
+  {
+    size_t oldsize = oldblocksize - offsetof(struct header, next_free);
+    memcpy(ret, ptr, size <= oldsize ? size : oldsize);
+    free(ptr);
+    return(ret);
+  }
 
-	return(0);
+  return(0);
 }
 

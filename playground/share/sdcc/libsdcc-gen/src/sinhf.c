@@ -35,5 +35,5 @@ float sincoshf(float x, bool iscosh);
 
 float sinhf(float x) _FLOAT_FUNC_REENTRANT
 {
-    return sincoshf(x, 0);
+  return sincoshf(x, 0);
 }

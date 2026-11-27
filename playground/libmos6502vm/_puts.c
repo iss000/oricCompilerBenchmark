@@ -16,6 +16,6 @@
 // WARNING: no check s?=0
 void _puts(const char* s)
 {
-  while (*s)
+  while(*s)
     _putc(*s++);
 }

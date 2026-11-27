@@ -28,15 +28,15 @@
 
 #include <string.h>
 
-void *__memcpy (void *dst, const void *src, size_t n)
+void* __memcpy(void* dst, const void* src, size_t n)
 {
-	void *ret = dst;
-	char *d = dst;
-	const char *s = src;
+  void* ret = dst;
+  char* d = dst;
+  const char* s = src;
 
-	while (n--)
-		*d++ = *s++;
+  while(n--)
+    *d++ = *s++;
 
-	return(ret);
+  return(ret);
 }
 

@@ -4,25 +4,25 @@
 ; CC65 runtime: and on ints
 ;
 
-        .export         tosanda0, tosandax
-        .import         addysp1
-        .importzp       c_sp, ptr4
+              .export tosanda0, tosandax
+              .import addysp1
+              .importzp c_sp, ptr4
 
 tosanda0:
-        ldx     #$00
+              ldx   #$00
 tosandax:
-.if .cap(CPU_HAS_ZPIND)
-        and     (c_sp)          ; 65SC02 version, saves 2 cycles and 1 byte
-        ldy     #1
+.if           .cap(cpu_has_zpind)
+              and   (c_sp)              ; 65SC02 version, saves 2 cycles and 1 byte
+              ldy   #1
 .else
-        ldy     #0
-        and     (c_sp),y
-        iny
+              ldy   #0
+              and   (c_sp),y
+              iny
 .endif
-        pha
-        txa
-        and     (c_sp),y
-        tax
-        pla
-        jmp     addysp1         ; drop TOS, set condition codes
+              pha
+              txa
+              and   (c_sp),y
+              tax
+              pla
+              jmp   addysp1             ; drop TOS, set condition codes
 

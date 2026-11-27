@@ -35,6 +35,6 @@ float sincosf(float x, bool iscos);
 
 float sinf(float x) _FLOAT_FUNC_REENTRANT
 {
-    if (x==0.0) return 0.0;
-    return sincosf(x, 0);
+  if(x==0.0) return 0.0;
+  return sincosf(x, 0);
 }

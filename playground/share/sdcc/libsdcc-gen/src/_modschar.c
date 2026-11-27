@@ -14,7 +14,7 @@
    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
    GNU General Public License for more details.
 
-   You should have received a copy of the GNU General Public License 
+   You should have received a copy of the GNU General Public License
    along with this library; see the file COPYING. If not, write to the
    Free Software Foundation, 51 Franklin Street, Fifth Floor, Boston,
    MA 02110-1301, USA.
@@ -28,19 +28,19 @@
 -------------------------------------------------------------------------*/
 
 signed int
-_modschar (signed char x, signed char y)
+_modschar(signed char x, signed char y)
 {
   return ((int)x % (int)y);
 }
 
 signed int
-_moduschar (unsigned char x, unsigned char y)
+_moduschar(unsigned char x, unsigned char y)
 {
   return ((int)((signed char)x) % (int)y);
 }
 
 unsigned int
-_modsuchar (signed char x, signed char y)
+_modsuchar(signed char x, signed char y)
 {
   return ((int)((unsigned char)x) % (int)y);
 }

@@ -31,15 +31,15 @@
 #undef strchr /* Avoid conflict with builtin strchr() in Z80 and some related ports */
 
 #ifdef __SDCC_BROKEN_STRING_FUNCTIONS
-char * strchr ( const char * string, char ch )
+char* strchr(const char* string, char ch)
 #else
-char * strchr ( const char * string, int ch )
+char* strchr(const char* string, int ch)
 #endif
 {
-	while (*string && *string != ch)
-		string++;
+  while(*string && *string != ch)
+    string++;
 
-	if (*string == ch)
-		return((char *)string);
-	return ( NULL );
+  if(*string == ch)
+    return((char*)string);
+  return (NULL);
 }

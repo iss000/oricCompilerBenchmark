@@ -13,7 +13,7 @@
    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
    GNU General Public License for more details.
 
-   You should have received a copy of the GNU General Public License 
+   You should have received a copy of the GNU General Public License
    along with this library; see the file COPYING. If not, write to the
    Free Software Foundation, 51 Franklin Street, Fifth Floor, Boston,
    MA 02110-1301, USA.
@@ -32,16 +32,16 @@
 #include <stdbool.h>
 
 #ifdef __SDCC_LONGLONG
-long long 
-_modslonglong (long long numerator, long long denominator)
+long long
+_modslonglong(long long numerator, long long denominator)
 {
   bool numeratorneg = (numerator < 0);
   bool denominatorneg = (denominator < 0);
   long long r;
 
-  if (numeratorneg)
+  if(numeratorneg)
     numerator = -numerator;
-  if (denominatorneg)
+  if(denominatorneg)
     denominator = -denominator;
 
   r = (unsigned long long)numerator % (unsigned long long)denominator;

@@ -30,8 +30,8 @@
 #include <float.h>
 #include <math.h>
 
-int isinf (float f)
+int isinf(float f)
 {
-  unsigned long *pl = (unsigned long *) &f;
+  unsigned long* pl = (unsigned long*) &f;
   return *pl == 0x7f800000 || *pl == 0xff800000;
 }

@@ -30,9 +30,9 @@
 #include <float.h>
 #include <math.h>
 
-int isnan (float f)
+int isnan(float f)
 {
-  unsigned long *pl = (unsigned long *) &f;
+  unsigned long* pl = (unsigned long*) &f;
   //return (*pl & 0x7f800000) == 0x7f800000 && (*pl & 0x007fffff) != 0;
   return (*pl & 0x7fffffff) > 0x7f800000;
 }

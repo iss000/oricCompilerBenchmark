@@ -49,21 +49,21 @@
 
 float tanhf(float x) _FLOAT_FUNC_REENTRANT
 {
-    float f, g, r;
+  float f, g, r;
 
-    f=fabsf(x);
-    if(f>SBIG) r=1.0;
-    else if(f>K1)
-    {
-        r=0.5-1.0/(expf(f+f)+1.0);
-        r+=r;
-    }
-    else if(f<EPS) r=f;
-    else
-    {
-        g=f*f;
-        r=f+f*(P(g)/Q(g));
-    }
-    if(x<0.0) r=-r;
-    return r;
+  f=fabsf(x);
+  if(f>SBIG) r=1.0;
+  else if(f>K1)
+  {
+    r=0.5-1.0/(expf(f+f)+1.0);
+    r+=r;
+  }
+  else if(f<EPS) r=f;
+  else
+  {
+    g=f*f;
+    r=f+f*(P(g)/Q(g));
+  }
+  if(x<0.0) r=-r;
+  return r;
 }
