@@ -2,7 +2,10 @@
 
 void moveLeft(unsigned int addr);
 void moveRight(unsigned int addr);
+
+void startTimer(void);
 void printTimer(void);
+void poolTimer(void);
 
 unsigned char copyright[] = "rax@sofia2021";
 
@@ -98,13 +101,21 @@ int main(void)
     ++running;
 #endif
 
+    startTimer();
+
     moveLeft(0xbb82 + 4 * 40);
+    poolTimer();
     moveLeft(0xbb82 + 10 * 40);
+    poolTimer();
     moveLeft(0xbb82 + 16 * 40);
+    poolTimer();
     moveLeft(0xbb82 + 22 * 40);
+    poolTimer();
 
     moveRight(0xbb80 + 39 + 7 * 40);
+    poolTimer();
     moveRight(0xbb80 + 39 + 19 * 40);
+    poolTimer();
 
     printTimer();
   }
@@ -115,28 +126,44 @@ int main(void)
 }
 
 static unsigned char hex[] = "0123456789ABCDEF";
+static unsigned char high = 0;
+static unsigned int last = 0xffff;
+
+void startTimer(void)
+{
+  high = 0;
+  last = 0xffff;
+  poke(0x0304,last&0xff);
+  poke(0x0305,last>>8);
+}
+
+void poolTimer(void)
+{
+  unsigned int val = deek(0x304);
+  // val |= peek(0x305)<<8;
+  if(last<val)
+    ++high;
+  last = val;
+}
+
 void printTimer(void)
 {
-  unsigned int val;
   unsigned char valhi, vallo;
 
-  vallo = peek(0x0304);
-  valhi = peek(0x0305);
-
-  val = (valhi<<8)|vallo;
-  val = 0xffff - val;
-  vallo = (val&0x7f);
-  valhi = (val>>8)&0x7f;
+  vallo = peek(0x304);
+  valhi = peek(0x305);
 
   poke(0xbba7-0, hex[vallo&0x0f]);
   vallo >>= 4;
   poke(0xbba7-1, hex[vallo&0x0f]);
+
   poke(0xbba7-2, hex[valhi&0x0f]);
   valhi >>= 4;
   poke(0xbba7-3, hex[valhi&0x0f]);
 
-  poke(0x0305,0xff);
-  poke(0x0304,0xff);
+  poke(0xbba7-4, hex[high&0x0f]);
+  high >>= 4;
+  poke(0xbba7-5, hex[high&0x0f]);
 }
 
 void moveLeft(unsigned int addr)

@@ -4,12 +4,12 @@
 ; CC65 runtime: Return -1 in a/x
 ;
 
-              .export returnFFFF
+        .export         returnFFFF
 
-.proc         returnffff
+.proc   returnFFFF
 
-              lda   #$FF
-              tax
-              rts
+        lda     #$FF
+        tax
+        rts
 
 .endproc

@@ -5,76 +5,76 @@
 ; CC65 runtime: multiplication for long (unsigned) ints
 ;
 
-              .export tosumul0ax, tosumuleax, tosmul0ax, tosmuleax
-              .import addysp1
-              .importzp c_sp, sreg, tmp1, tmp2, tmp3, tmp4, ptr1, ptr3, ptr4
+        .export         tosumul0ax, tosumuleax, tosmul0ax, tosmuleax
+        .import         addysp1
+        .importzp       c_sp, sreg, tmp1, tmp2, tmp3, tmp4, ptr1, ptr3, ptr4
 
 tosmul0ax:
 tosumul0ax:
-.if           .cap(cpu_has_stz)
-              stz   sreg
-              stz   sreg+1
+.if .cap(CPU_HAS_STZ)
+        stz     sreg
+        stz     sreg+1
 .else
-              ldy   #$00
-              sty   sreg
-              sty   sreg+1
+        ldy     #$00
+        sty     sreg
+        sty     sreg+1
 .endif
 
 tosmuleax:
 tosumuleax:
-mul32:        sta   ptr1
-              stx   ptr1+1              ; op2 now in ptr1/sreg
-.if           .cap(cpu_has_zpind)
-              lda   (c_sp)
-              ldy   #1
+mul32:  sta     ptr1
+        stx     ptr1+1          ; op2 now in ptr1/sreg
+.if .cap(CPU_HAS_ZPIND)
+        lda     (c_sp)
+        ldy     #1
 .else
-              ldy   #0
-              lda   (c_sp),y
-              iny
+        ldy     #0
+        lda     (c_sp),y
+        iny
 .endif
-              sta   ptr3
-              lda   (c_sp),y
-              sta   ptr3+1
-              iny
-              lda   (c_sp),y
-              sta   ptr4
-              iny
-              lda   (c_sp),y
-              sta   ptr4+1              ; op1 in pre3/ptr4
-              jsr   addysp1             ; Drop TOS
+        sta     ptr3
+        lda     (c_sp),y
+        sta     ptr3+1
+        iny
+        lda     (c_sp),y
+        sta     ptr4
+        iny
+        lda     (c_sp),y
+        sta     ptr4+1          ; op1 in pre3/ptr4
+        jsr     addysp1         ; Drop TOS
 
 ; Do (ptr1:sreg)*(ptr3:ptr4) --> EAX.
 
-              lda   #0
-              sta   tmp4
-              sta   tmp3
-              sta   tmp2
-              ldy   #32
-L0:           lsr   tmp4
-              ror   tmp3
-              ror   tmp2
-              ror   a
-              ror   sreg+1
-              ror   sreg
-              ror   ptr1+1
-              ror   ptr1
-              bcc   L1
-              clc
-              adc   ptr3
-              tax
-              lda   ptr3+1
-              adc   tmp2
-              sta   tmp2
-              lda   ptr4
-              adc   tmp3
-              sta   tmp3
-              lda   ptr4+1
-              adc   tmp4
-              sta   tmp4
-              txa
-L1:           dey
-              bpl   L0
-              lda   ptr1                ; Load the low result word
-              ldx   ptr1+1
-              rts
+        lda     #0
+        sta     tmp4
+        sta     tmp3
+        sta     tmp2
+        ldy     #32
+L0:     lsr     tmp4
+        ror     tmp3
+        ror     tmp2
+        ror     a
+        ror     sreg+1
+        ror     sreg
+        ror     ptr1+1
+        ror     ptr1
+        bcc     L1
+        clc
+        adc     ptr3
+        tax
+        lda     ptr3+1
+        adc     tmp2
+        sta     tmp2
+        lda     ptr4
+        adc     tmp3
+        sta     tmp3
+        lda     ptr4+1
+        adc     tmp4
+        sta     tmp4
+        txa
+L1:     dey
+        bpl     L0
+        lda     ptr1            ; Load the low result word
+        ldx     ptr1+1
+        rts
 

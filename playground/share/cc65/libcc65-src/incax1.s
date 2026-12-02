@@ -4,20 +4,20 @@
 ; CC65 runtime: Increment ax by 1
 ;
 
-              .export incax1
+        .export         incax1
 
-              .macpack generic
+        .macpack        generic
 
-.proc         incax1
+.proc   incax1
 
-.if           .cap(cpu_has_ina)
-              ina                       ; 65C02 version
-              bne   @L9
+.if .cap(CPU_HAS_INA)
+        ina                     ; 65C02 version
+        bne     @L9
 .else
-              add   #1
-              bcc   @L9
+        add     #1
+        bcc     @L9
 .endif
-              inx
-@L9:          rts
+        inx
+@L9:    rts
 
 .endproc

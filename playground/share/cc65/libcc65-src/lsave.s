@@ -5,23 +5,23 @@
 ; CC65 runtime: save eax into temp storage/restore eax from temp storage
 ;
 
-              .export saveeax, resteax
-              .importzp sreg, regsave
+        .export         saveeax, resteax
+        .importzp       sreg, regsave
 
 saveeax:
-              sta   regsave
-              stx   regsave+1
-              ldy   sreg
-              sty   regsave+2
-              ldy   sreg+1
-              sty   regsave+3
-              rts
+        sta     regsave
+        stx     regsave+1
+        ldy     sreg
+        sty     regsave+2
+        ldy     sreg+1
+        sty     regsave+3
+        rts
 
 resteax:
-              lda   regsave+3
-              sta   sreg+1
-              lda   regsave+2
-              sta   sreg
-              ldx   regsave+1
-              lda   regsave
-              rts
+        lda     regsave+3
+        sta     sreg+1
+        lda     regsave+2
+        sta     sreg
+        ldx     regsave+1
+        lda     regsave
+        rts

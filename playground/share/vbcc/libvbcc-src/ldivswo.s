@@ -10,17 +10,17 @@ lparms:
               sta   r30
               bpl   a1done
               ldx   #0
-              jsr   neg
+              jsr   negl
 a1done:
               lda   btmp1+3
               sta   r31
               bpl   a2done
               ldx   #4
-              jsr   neg
+              jsr   negl
 a2done:
               rts
 
-neg:
+negl:
               sec
               lda   #0
               tay
@@ -48,7 +48,7 @@ ___divint32wo:
               eor   r31
               bpl   divdone
               ldx   #0
-              jsr   neg
+              jsr   negl
 divdone:
               rts
 
@@ -59,7 +59,7 @@ ___modint32wo:
               lda   r30
               bpl   moddone
               ldx   #8
-              jsr   neg
+              jsr   negl
 moddone:
               jmp   ___modcopy
 

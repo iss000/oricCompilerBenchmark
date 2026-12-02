@@ -4,28 +4,28 @@
 ; CC65 runtime: Convert tos from long to int
 ;
 
-              .export tosint
-              .import incsp2
-              .importzp c_sp
+        .export         tosint
+        .import         incsp2
+        .importzp       c_sp
 
 ; Convert TOS from long to int by cutting of the high 16bit
 
-.proc         tosint
+.proc   tosint
 
-              pha
-.if           .cap(cpu_has_zpind)
-              lda   (c_sp)
+        pha
+.if .cap(CPU_HAS_ZPIND)
+        lda     (c_sp)
 .else
-              ldy   #0
-              lda   (c_sp),y            ; c_sp+1
+        ldy     #0
+        lda     (c_sp),y        ; c_sp+1
 .endif
-              ldy   #2
-              sta   (c_sp),y
-              dey
-              lda   (c_sp),y
-              ldy   #3
-              sta   (c_sp),y
-              pla
-              jmp   incsp2              ; Drop 16 bit
+        ldy     #2
+        sta     (c_sp),y
+        dey
+        lda     (c_sp),y
+        ldy     #3
+        sta     (c_sp),y
+        pla
+        jmp     incsp2          ; Drop 16 bit
 
 .endproc

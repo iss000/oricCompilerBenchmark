@@ -39,7 +39,7 @@ char* strtok(char* __restrict__ s1, const char* __restrict__ s2);
 // Miscellaneous functions
 
 void* memset(void* ptr, int value, size_t num);
-const char* strerror(int n);
+/*const*/ char* strerror(int n);
 
 size_t strlen(const char* s);
 

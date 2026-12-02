@@ -4,10 +4,10 @@
 ; CC65 runtime: 8x16 => 24 unsigned multiplication
 ;
 
-              .export umul8x16r24, umul8x16r24m
-              .export umul8x16r16, umul8x16r16m
+        .export         umul8x16r24, umul8x16r24m
+        .export         umul8x16r16, umul8x16r16m
 
-              .include "zeropage.inc"
+        .include        "zeropage.inc"
 
 ;---------------------------------------------------------------------------
 ; 8x16 => 24 unsigned multiplication routine. Because the overhead for a
@@ -24,43 +24,43 @@
 
 umul8x16r24:
 umul8x16r16:
-              sta   ptr3
-              stx   ptr3+1
+        sta     ptr3
+        stx     ptr3+1
 
 umul8x16r24m:
 umul8x16r16m:
-.if           .cap(cpu_has_stz)
-              stz   ptr1+1
-              stz   sreg
+.if .cap(CPU_HAS_STZ)
+        stz     ptr1+1
+        stz     sreg
 .else
-              ldx   #0
-              stx   ptr1+1
-              stx   sreg
+        ldx     #0
+        stx     ptr1+1
+        stx     sreg
 .endif
 
-              ldy   #8                  ; Number of bits
-              lda   ptr1
-              ror   a                   ; Get next bit into carry
-@L0:          bcc   @L1
+        ldy     #8              ; Number of bits
+        lda     ptr1
+        ror     a               ; Get next bit into carry
+@L0:    bcc     @L1
 
-              clc
-              tax
-              lda   ptr3
-              adc   ptr1+1
-              sta   ptr1+1
-              lda   ptr3+1
-              adc   sreg
-              sta   sreg
-              txa
+        clc
+        tax
+        lda     ptr3
+        adc     ptr1+1
+        sta     ptr1+1
+        lda     ptr3+1
+        adc     sreg
+        sta     sreg
+        txa
 
-@L1:          ror   sreg
-              ror   ptr1+1
-              ror   a
-              dey
-              bne   @L0
+@L1:    ror     sreg
+        ror     ptr1+1
+        ror     a
+        dey
+        bne     @L0
 
-              sta   ptr1                ; Save low byte of result
-              ldx   ptr1+1              ; Load high byte of result
-              rts                       ; Done
+        sta     ptr1            ; Save low byte of result
+        ldx     ptr1+1          ; Load high byte of result
+        rts                     ; Done
 
 
