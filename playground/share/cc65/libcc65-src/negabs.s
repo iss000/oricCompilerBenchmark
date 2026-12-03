@@ -20,7 +20,4 @@ negax:  clc
         adc     #0
         tax
         pla
- L1:    rts
-
-
-
+L1:     rts
