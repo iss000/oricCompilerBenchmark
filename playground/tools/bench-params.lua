@@ -16,7 +16,7 @@ compilers = {
   'llvm-mos',
   'vbcc',
   'osdk-lcc65',
-  'osdk-lcc65-1.x',
+--   'osdk-lcc65-1.x',
   'kickc',
 --   'sdcc',
 --   'gcc-6502',

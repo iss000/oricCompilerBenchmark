@@ -86,6 +86,8 @@ int main(void)
   poke(0x0400,0x78);
   poke(0x0401,0x60);
   sei_();
+  poke(0x30e,0x7f);
+  poke(0x30f,0x00);
 #endif
 
   poke(0x0307,0xff);
@@ -104,16 +106,13 @@ int main(void)
     startTimer();
 
     moveLeft(0xbb82 + 4 * 40);
-    poolTimer();
     moveLeft(0xbb82 + 10 * 40);
     poolTimer();
     moveLeft(0xbb82 + 16 * 40);
-    poolTimer();
     moveLeft(0xbb82 + 22 * 40);
     poolTimer();
 
     moveRight(0xbb80 + 39 + 7 * 40);
-    poolTimer();
     moveRight(0xbb80 + 39 + 19 * 40);
     poolTimer();
 
@@ -133,14 +132,12 @@ void startTimer(void)
 {
   high = 0;
   last = 0xffff;
-  poke(0x0304,last&0xff);
-  poke(0x0305,last>>8);
+  doke(0x0304,last);
 }
 
 void poolTimer(void)
 {
   unsigned int val = deek(0x304);
-  // val |= peek(0x305)<<8;
   if(last<val)
     ++high;
   last = val;
@@ -151,7 +148,9 @@ void printTimer(void)
   unsigned char valhi, vallo;
 
   vallo = peek(0x304);
+  vallo ^= 0xff;
   valhi = peek(0x305);
+  valhi ^= 0xff;
 
   poke(0xbba7-0, hex[vallo&0x0f]);
   vallo >>= 4;
