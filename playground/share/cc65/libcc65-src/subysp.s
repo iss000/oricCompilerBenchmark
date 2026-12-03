@@ -5,19 +5,19 @@
 ; CC65 runtime: Decrement the stackpointer by value in y
 ;
 
-        .export         subysp
-        .importzp       c_sp
+.export subysp
+.importzp c_sp
 
-.proc   subysp
+.proc subysp
 
-        tya
-        eor     #$ff
-        sec
-        adc     c_sp
-        sta     c_sp
-        bcs     @L1
-        dec     c_sp+1
-@L1:    rts
+              tya
+              eor   #$ff
+              sec
+              adc   c_sp
+              sta   c_sp
+              bcs   @L1
+              dec   c_sp+1
+@L1:          rts
 
 .endproc
 

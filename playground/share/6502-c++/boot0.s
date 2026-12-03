@@ -3,47 +3,47 @@
 .case         on
 .debuginfo    off
 
-.exportzp     zpreg_00
-.exportzp     zpreg_01
-.exportzp     zpreg_02
-.exportzp     zpreg_03
-.exportzp     zpreg_04
-.exportzp     zpreg_05
-.exportzp     zpreg_06
-.exportzp     zpreg_07
-.exportzp     zpreg_08
-.exportzp     zpreg_09
-.exportzp     zpreg_0a
-.exportzp     zpreg_0b
-.exportzp     zpreg_0c
-.exportzp     zpreg_0d
-.exportzp     zpreg_0e
-.exportzp     zpreg_0f
-.exportzp     zpreg_10
-.exportzp     zpreg_11
-.exportzp     zpreg_12
-.exportzp     zpreg_13
-.exportzp     zpreg_14
-.exportzp     zpreg_15
-.exportzp     zpreg_16
-.exportzp     zpreg_17
-.exportzp     zpreg_18
-.exportzp     zpreg_19
-.exportzp     zpreg_1a
-.exportzp     zpreg_1b
-.exportzp     zpreg_1c
-.exportzp     zpreg_1d
-.exportzp     zpreg_1e
-.exportzp     zpreg_1f
+.exportzp zpreg_00
+.exportzp zpreg_01
+.exportzp zpreg_02
+.exportzp zpreg_03
+.exportzp zpreg_04
+.exportzp zpreg_05
+.exportzp zpreg_06
+.exportzp zpreg_07
+.exportzp zpreg_08
+.exportzp zpreg_09
+.exportzp zpreg_0a
+.exportzp zpreg_0b
+.exportzp zpreg_0c
+.exportzp zpreg_0d
+.exportzp zpreg_0e
+.exportzp zpreg_0f
+.exportzp zpreg_10
+.exportzp zpreg_11
+.exportzp zpreg_12
+.exportzp zpreg_13
+.exportzp zpreg_14
+.exportzp zpreg_15
+.exportzp zpreg_16
+.exportzp zpreg_17
+.exportzp zpreg_18
+.exportzp zpreg_19
+.exportzp zpreg_1a
+.exportzp zpreg_1b
+.exportzp zpreg_1c
+.exportzp zpreg_1d
+.exportzp zpreg_1e
+.exportzp zpreg_1f
 
 ; .importzp       sp
-.exportzp     sp
-.exportzp     sreg
+.exportzp sp
+.exportzp sreg
 ; .importzp       sreg, regsave, regbank
 ; .importzp       tmp1, tmp2, tmp3, tmp4, ptr1, ptr2, ptr3, ptr4
 
-.export       __startup__               ; required and used internally
-.import       _main
+.export __startup__                     ; required and used internally
+.import _main
 
 .segment "ZEROPAGE"
 

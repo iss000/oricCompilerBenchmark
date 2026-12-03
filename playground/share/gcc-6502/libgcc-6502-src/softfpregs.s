@@ -4,7 +4,7 @@
 ;           @ the actual value (with explicit leading bit), and one byte for
 ;           @ temporarily holding denormalized high bits during operations.
 
-              .exportzp _m65x_fpe0_mant, _m65x_fpe0_exp, _m65x_fpe0_sign
+.exportzp _m65x_fpe0_mant, _m65x_fpe0_exp, _m65x_fpe0_sign
 
 _m65x_fpe0_mant:
               .res  5,0
@@ -16,7 +16,7 @@ _m65x_fpe0_sign:
 ;           @ A secondary (unpacked) floating point number, for use as the second
 ;           @ operand in calculations.
 
-              .exportzp _m65x_fpe1_mant, _m65x_fpe1_exp, _m65x_fpe1_sign
+.exportzp _m65x_fpe1_mant, _m65x_fpe1_exp, _m65x_fpe1_sign
 
 _m65x_fpe1_mant:
               .res  5,0

@@ -1,17 +1,17 @@
               .feature at_in_identifiers
 
-              .importzp _sp0, _sp1, _fp0, _fp1
-              .importzp _r0, _r1, _r2, _r3, _r4, _r5, _r6, _r7
-              .importzp _s0, _s1, _s2, _s3, _s4, _s5, _s6, _s7
-              .importzp _tmp0, _tmp1
+.importzp _sp0, _sp1, _fp0, _fp1
+.importzp _r0, _r1, _r2, _r3, _r4, _r5, _r6, _r7
+.importzp _s0, _s1, _s2, _s3, _s4, _s5, _s6, _s7
+.importzp _tmp0, _tmp1
 
-              .export __STARTUP__       ; requred and used internally
-              .import main
+.export __STARTUP__                     ; requred and used internally
+.import main
 
 ;       .import __STARTUP_LOAD__
-              .import __BSS_RUN__
-              .import __BSS_SIZE__
-              .import __stack
+.import __BSS_RUN__
+.import __BSS_SIZE__
+.import __stack
 ;       .import __DATA_RUN__
 ;       .import __DATA_LOAD__
 ;       .import __DATA_SIZE__

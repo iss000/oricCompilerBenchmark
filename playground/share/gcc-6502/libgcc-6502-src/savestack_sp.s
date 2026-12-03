@@ -1,8 +1,8 @@
-              .importzp _sp0, _sp1, _fp0, _fp1
-              .importzp _s0, _s1, _s2, _s3, _s4, _s5, _s6, _s7
-              .importzp _tmp0, _tmp1
+.importzp _sp0, _sp1, _fp0, _fp1
+.importzp _s0, _s1, _s2, _s3, _s4, _s5, _s6, _s7
+.importzp _tmp0, _tmp1
 
-              .export __m65x_savestack_s7s0_sp
+.export __m65x_savestack_s7s0_sp
 __m65x_savestack_s7s0_sp:
               pla
               sta   _tmp0
@@ -41,7 +41,7 @@ __m65x_savestack_s7s0_sp:
 :
               jmp   (_tmp0)
 
-              .export __m65x_restorestack_s7s0_sp_rts
+.export __m65x_restorestack_s7s0_sp_rts
 __m65x_restorestack_s7s0_sp_rts:
               pla
               sta   _s0

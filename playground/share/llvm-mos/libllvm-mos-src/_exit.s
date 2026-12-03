@@ -7,7 +7,7 @@
 
 ; On init, save the hardware stack pointer. Since _start is just _init, this
 ; will be its value at entry.
-.section      .init.40,"axR",@progbits
+.section .init.40,"axR",@progbits
               tsx
               stx   __save_s
 
@@ -26,6 +26,6 @@ _Exit:
 ;           @ forwarded back to the OS.
               rts
 
-.section      .noinit,"aw",@nobits
+.section .noinit,"aw",@nobits
 __save_s:
               .fill 1

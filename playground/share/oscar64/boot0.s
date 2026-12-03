@@ -3,8 +3,8 @@
 .case         on
 .debuginfo    off
 
-.export       __startup__               ; required and used internally
-.import       _main
+.export __startup__                     ; required and used internally
+.import _main
 
 .segment "STARTUP"
 

@@ -1,7 +1,7 @@
-              .importzp _m65x_fpe0_mant, _m65x_fpe0_exp
+.importzp _m65x_fpe0_mant, _m65x_fpe0_exp
 
 .segment "CODE"
-              .export _m65x_renormalize_left
+.export _m65x_renormalize_left
 _m65x_renormalize_left:
               .scope
               lda   _m65x_fpe0_mant

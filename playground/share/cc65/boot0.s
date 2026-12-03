@@ -3,13 +3,13 @@
 .case         on
 .debuginfo    off
 
-.importzp     sp
+.importzp sp
 
 ; .importzp       sreg, regsave, regbank
 ; .importzp       tmp1, tmp2, tmp3, tmp4, ptr1, ptr2, ptr3, ptr4
 
-.export       __STARTUP__               ; required and used internally
-.import       _main
+.export __STARTUP__                     ; required and used internally
+.import _main
 
 ; .segment        "ZEROPAGE"
 ;
